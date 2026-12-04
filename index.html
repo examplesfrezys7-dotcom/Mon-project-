@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assistant IA Artisan</title>
-<meta name="description" content="50 prompts IA en français pour artisans et PME de services : répondre, chiffrer, relancer, gérer les avis Google.">
+<meta name="description" content="Plus de 60 prompts IA en français pour artisans et PME de services : répondre, chiffrer, relancer, gérer les avis Google.">
 <meta name="theme-color" content="#1D2A33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .sheet .sub{color:var(--muted);margin:0 0 18px}
 .close{position:absolute;right:14px;top:14px;border:none;background:var(--chip);border-radius:50%;width:38px;height:38px;font-size:1.2rem;line-height:1}
 label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
-input[type=text],textarea,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=text],input[type=tel],input[type=url],textarea,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
 textarea{min-height:90px;resize:vertical}
 .toggle{display:flex;gap:10px;align-items:center;margin:16px 0 4px;font-weight:500}
 .toggle input{width:20px;height:20px;accent-color:var(--ink)}
@@ -92,15 +92,17 @@ footer a{color:var(--ink);font-weight:600}
 [data-cat="mkt"]{--c:#7A4BB0;--ct:#EFE6F8}
 [data-cat="avis"]{--c:#8A6500;--ct:#FBF1D2}
 [data-cat="msg"]{--c:#127A7A;--ct:#DDF1F1}
+[data-cat="met"]{--c:#9A3B3B;--ct:#F6E3E3}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-cat]{--ct:color-mix(in srgb,var(--c) 22%,#1D262D)}
-:root:not([data-theme="light"]) [data-cat="rep"]{--c:#6AAEE8}:root:not([data-theme="light"]) [data-cat="dev"]{--c:#6CC794}:root:not([data-theme="light"]) [data-cat="rel"]{--c:#F0995A}:root:not([data-theme="light"]) [data-cat="mkt"]{--c:#B793E6}:root:not([data-theme="light"]) [data-cat="avis"]{--c:#E8C04A}:root:not([data-theme="light"]) [data-cat="msg"]{--c:#5CC7C7}}
+:root:not([data-theme="light"]) [data-cat="rep"]{--c:#6AAEE8}:root:not([data-theme="light"]) [data-cat="dev"]{--c:#6CC794}:root:not([data-theme="light"]) [data-cat="rel"]{--c:#F0995A}:root:not([data-theme="light"]) [data-cat="mkt"]{--c:#B793E6}:root:not([data-theme="light"]) [data-cat="avis"]{--c:#E8C04A}:root:not([data-theme="light"]) [data-cat="msg"]{--c:#5CC7C7}:root:not([data-theme="light"]) [data-cat="met"]{--c:#E89090}}
 :root[data-theme="dark"] [data-cat]{--ct:color-mix(in srgb,var(--c) 22%,#1D262D)}
+:root[data-theme="dark"] [data-cat="rep"]{--c:#6AAEE8}:root[data-theme="dark"] [data-cat="dev"]{--c:#6CC794}:root[data-theme="dark"] [data-cat="rel"]{--c:#F0995A}:root[data-theme="dark"] [data-cat="mkt"]{--c:#B793E6}:root[data-theme="dark"] [data-cat="avis"]{--c:#E8C04A}:root[data-theme="dark"] [data-cat="msg"]{--c:#5CC7C7}:root[data-theme="dark"] [data-cat="met"]{--c:#E89090}
 .cat[data-cat]{background:var(--ct);color:var(--c)}
 .cat[data-cat][aria-pressed="true"]{background:var(--c);color:#fff}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cat[data-cat][aria-pressed="true"]{color:#141B20}}
 :root[data-theme="dark"] .cat[data-cat][aria-pressed="true"]{color:#141B20}
-[data-cat="fav"]{--c:var(--ink);--ct:var(--chip)}
-.cat[data-cat="fav"][aria-pressed="true"]{color:var(--bg)}
+[data-cat="fav"],[data-cat="rec"]{--c:var(--ink);--ct:var(--chip)}
+.cat[data-cat="fav"][aria-pressed="true"],.cat[data-cat="rec"][aria-pressed="true"]{color:var(--bg)}
 .cats.dim .cat[aria-pressed="true"]{opacity:.55}
 html.locked{overflow:hidden}
 .sheet-head{display:flex;align-items:flex-start;gap:10px;padding-right:48px}
@@ -110,6 +112,9 @@ html.locked{overflow:hidden}
 .star{color:#C99A00;margin-left:6px;font-size:.9rem}
 .btn-text{background:none;border:none;color:var(--muted);text-decoration:underline;padding:8px 0 0;font-size:.9rem;font-weight:500}
 .btn-text.inline{padding:0;font-size:inherit;color:var(--ink);font-weight:600}
+.transfer{margin-top:28px;padding-top:6px;border-top:1.5px solid var(--line)}
+.transfer h3{font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;margin:14px 0 4px}
+.transfer .btn-link{margin-top:10px}
 .item.empty{padding:16px 2px;color:var(--muted)}
 .count{color:var(--muted);font-size:.88rem;margin:-8px 0 8px;min-height:0}
 .count:empty{display:none}
@@ -124,7 +129,7 @@ button.btn-link{width:100%;background:none;font:inherit;font-weight:600}
 <body>
 <div class="wrap">
   <header>
-    <h1>Assistant IA Artisan<small>50 prompts prêts pour répondre, chiffrer et relancer</small></h1>
+    <h1>Assistant IA Artisan<small><span id="nbP">50</span> prompts prêts pour répondre, chiffrer et relancer</small></h1>
     <button class="btn-ghost" id="openProfile">Mon entreprise</button>
   </header>
 
@@ -138,7 +143,7 @@ button.btn-link{width:100%;background:none;font:inherit;font-weight:600}
 <button id="installBtn" class="btn-main" hidden style="display:block;width:100%;margin-top:10px;padding:11px">Installer sur cet appareil</button>
 <button id="installClose" style="background:none;border:none;color:var(--muted);text-decoration:underline;padding:6px 0 0;font-size:.88rem">Plus tard</button></div>
   <nav class="cats" id="cats" aria-label="Catégories"></nav>
-  <input class="search" id="search" type="search" placeholder="Chercher : devis, avis, relance…" autocomplete="off" aria-label="Chercher un prompt">
+  <input class="search" id="search" type="search" placeholder="Chercher : devis, avis, plomberie…" autocomplete="off" aria-label="Chercher un prompt">
   <p class="count" id="count" aria-live="polite"></p>
   <ul class="list" id="list"></ul>
 
@@ -158,7 +163,7 @@ button.btn-link{width:100%;background:none;font:inherit;font-weight:600}
 <script>
 const CATS=[
  {id:"rep",name:"Répondre"},{id:"dev",name:"Devis"},{id:"rel",name:"Relances"},
- {id:"mkt",name:"Réseaux sociaux"},{id:"avis",name:"Avis Google"},{id:"msg",name:"Messages prêts"}
+ {id:"mkt",name:"Réseaux sociaux"},{id:"avis",name:"Avis Google"},{id:"met",name:"Par métier"},{id:"msg",name:"Messages prêts"}
 ];
 const P=[
  ["rep","Première réponse à une demande","Remercier, poser les bonnes questions, proposer une visite","Voici le message d'un client : [message du client]. Rédige une réponse courte qui remercie, pose les 2 ou 3 questions nécessaires pour faire un devis et propose un créneau de visite."],
@@ -210,7 +215,20 @@ const P=[
  ["avis","Répondre à un avis moyen","Reconnaître et améliorer","Rédige une réponse à cet avis de 3 étoiles : [avis du client]. Remercie, reconnais le point soulevé et explique ce que nous améliorons."],
  ["avis","Répondre à un avis négatif","Calme, proposer un appel","Rédige une réponse calme et professionnelle à cet avis négatif : [avis du client]. Ne te justifie pas trop, propose de régler le problème par téléphone au [téléphone]."],
  ["avis","Avis injuste ou faux","Réponse neutre et courte","Cet avis semble venir de quelqu'un qui n'est pas notre client : [avis du client]. Rédige une réponse neutre et courte."],
- ["avis","Transformer les avis en posts","3 publications à partir de vos avis","À partir de ces avis clients : [avis clients], rédige 3 publications pour nos réseaux sociaux qui les mettent en valeur."]
+ ["avis","Transformer les avis en posts","3 publications à partir de vos avis","À partir de ces avis clients : [avis clients], rédige 3 publications pour nos réseaux sociaux qui les mettent en valeur."],
+ ["met","Plomberie : diagnostic d'une fuite","5 questions + les gestes en attendant","Un client signale ce problème : [description de la fuite]. Rédige 5 questions simples pour diagnostiquer à distance, puis les gestes de sécurité à faire en attendant notre arrivée (couper l'eau, protéger le sol…)."],
+ ["met","Chauffage : rappel d'entretien annuel","Sécurité, consommation, garantie","Rédige un message qui rappelle l'entretien annuel de [chaudière, pompe à chaleur ou chauffe-eau], explique en 3 points pourquoi c'est utile (sécurité, consommation, garantie) et propose un créneau en [mois]."],
+ ["met","Chauffage : questions sur la pompe à chaleur","6 questions-réponses pour les clients","Rédige 6 questions-réponses simples sur [équipement] pour nos clients : fonctionnement, entretien, coûts, durée de vie et subventions possibles (en précisant de vérifier les aides auprès du canton)."],
+ ["met","Électricité : expliquer une mise en conformité","Rassurer sans faire peur","Un client demande pourquoi il faut faire [travaux de mise en conformité]. Explique simplement les risques actuels et ce que l'intervention change, sans faire peur, en 5 phrases maximum."],
+ ["met","Électricité : conseils pour économiser","6 conseils dont 2 que vous réalisez","Rédige 6 conseils concrets pour réduire la consommation d'électricité d'un [type de logement], dont 2 que notre entreprise peut réaliser pour le client."],
+ ["met","Peinture : aider à choisir les couleurs","4 questions et 3 ambiances","Un client hésite sur la couleur de [pièce]. Pose-lui 4 questions utiles, puis propose 3 ambiances de couleurs adaptées avec leurs avantages."],
+ ["met","Peinture : préparer le chantier","Ce que le client fait avant votre arrivée","Rédige un message qui explique au client comment préparer [pièces concernées] avant notre arrivée le [date] : meubles, objets fragiles, accès, animaux, aération."],
+ ["met","Jardin : calendrier d'entretien sur 12 mois","Ce que le client fait, ce que vous proposez","Crée un calendrier d'entretien sur 12 mois pour un jardin de [taille et type de jardin] en Suisse romande, en séparant ce que le client peut faire lui-même et ce que nous proposons."],
+ ["met","Jardin : offre de déneigement","Passages, horaires, prix","Rédige une offre de déneigement pour l'hiver [saison] : surface ou accès [surface ou accès à dégager], nombre de passages, horaires d'intervention, prix [prix]. Termine par une date limite pour réserver."],
+ ["met","Nettoyage : fin de bail avec garantie","Inclus, à faire par le client, prix","Présente notre nettoyage de fin de bail avec garantie de remise de l'appartement : ce qui est inclus, ce que le client doit faire avant, et le prix pour un [nombre de pièces] pièces : [prix]."],
+ ["met","Nettoyage : checklist pour l'équipe","Pièce par pièce, à cocher","Crée une checklist de nettoyage pièce par pièce pour [type de lieu], que notre équipe peut cocher sur place."],
+ ["met","Menuiserie : expliquer un délai","Étapes honnêtes et date réaliste","Le client s'étonne du délai de [délai] pour [travaux]. Explique honnêtement les étapes (commande, fabrication, séchage, pose) et donne une date réaliste."],
+ ["met","Toiture et façade : rapport d'inspection","Constat, urgence, travaux conseillés","À partir de ces notes prises sur place : [notes d'inspection], rédige un rapport clair pour le client : constat, niveau d'urgence (faible, moyen, élevé) et travaux recommandés, sans jargon."]
 ];
 const M=[
  ["WhatsApp : première réponse","Bonjour [prénom du client], merci pour votre message ! Pour vous faire un devis précis, pourriez-vous m'envoyer 2 ou 3 photos de [zone à traiter] et votre adresse ? Je vous réponds aujourd'hui encore. Belle journée, [votre prénom] – [nom de l'entreprise]"],
@@ -243,10 +261,11 @@ const store={
 };
 let profile=store.get("aia-profile",{});
 let favs=store.get("aia-favs",[]);
+let recent=store.get("aia-recent",[]);
 // Valeurs déjà saisies (nom du client, adresse…) : réutilisées d'un prompt à l'autre pendant la session.
 let memo=store.get("aia-memo",{},sessionStorage);
 let cat=store.get("aia-cat","rep");
-if(cat==="fav"&&!favs.length)cat="rep";
+if((cat==="fav"&&!favs.length)||(cat==="rec"&&!recent.length))cat="rep";
 let values={}, sheetOpen=false, lastFocus=null;
 function saveProfile(){store.set("aia-profile",profile)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -260,7 +279,7 @@ function context(){
   return `Tu es l'assistant de mon entreprise ${p.entreprise||"[nom]"}, active dans ${p.metier||"[métier]"} à ${p.region||"[région]"}. Nos services : ${p.services||"[services]"}. Nous vouvoyons toujours les clients, avec un ton professionnel et chaleureux. Rédige en français de Suisse romande, de façon courte et claire. Ne promets jamais de prix définitif sans visite ou photos.\n\n`;
 }
 function renderCats(){
-  const list=(favs.length?[{id:"fav",name:"★ Favoris"}]:[]).concat(CATS);
+  const list=(favs.length?[{id:"fav",name:"★ Favoris"}]:[]).concat(recent.length?[{id:"rec",name:"Récents"}]:[],CATS);
   $("#cats").innerHTML=list.map(c=>`<button class="cat" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.name}</button>`).join("");
 }
 function rowP(i){const p=P[i];return {k:"p",i,c:p[0],t:p[1],d:p[2]}}
@@ -273,8 +292,8 @@ function renderList(){
     const hit=s=>{const n=norm(s);return words.every(w=>n.includes(w))};
     P.forEach((p,i)=>{if(hit(p[1]+" "+p[2]+" "+p[3]+" "+CATS.find(c=>c.id===p[0]).name))rows.push(rowP(i))});
     M.forEach((m,i)=>{if(hit(m[0]+" "+m[1]))rows.push(rowM(i))});
-  } else if(cat==="fav"){
-    rows=favs.map(f=>{const k=f[0],i=+f.slice(1);return k==="p"&&P[i]?rowP(i):k==="m"&&M[i]?rowM(i):null}).filter(Boolean);
+  } else if(cat==="fav"||cat==="rec"){
+    rows=(cat==="fav"?favs:recent).map(f=>{const k=f[0],i=+f.slice(1);return k==="p"&&P[i]?rowP(i):k==="m"&&M[i]?rowM(i):null}).filter(Boolean);
   } else if(cat==="msg"){
     rows=M.map((m,i)=>rowM(i));
   } else {
@@ -329,9 +348,14 @@ function openItem(k,i){
   values={};
   fs.forEach(f=>{const a=AUTO[f.toLowerCase()]; if(a&&profile[a])values[f]=profile[a]; else if(memo[f])values[f]=memo[f]});
   if(fs.includes("langue")&&!values.langue)values.langue=LANGS[0];
-  const long=f=>!/lien/.test(f)&&/message|transcription|texte|devis à vérifier|avis/.test(f);
+  const long=f=>!/lien/.test(f)&&/message|transcription|texte|devis à vérifier|avis|notes|description de la fuite/.test(f);
   const isWa=isMsg&&/^WhatsApp/.test(title), isMail=isMsg&&/^Email/.test(title);
   const fav=isFav(k,i);
+  // Récents : les 8 derniers prompts ouverts, le plus récent en premier
+  const hadRecent=recent.length>0;
+  recent=[keyOf(k,i),...recent.filter(x=>x!==keyOf(k,i))].slice(0,8);
+  store.set("aia-recent",recent);
+  if(!hadRecent)renderCats();
   openSheet(`<div class="sheet-head"><h2 id="sheetTitle">${esc(title)}</h2><button class="fav" id="fav" aria-pressed="${fav}" aria-label="Ajouter aux favoris" title="Favori">${fav?"★":"☆"}</button></div>
    <p class="sub">${isMsg?"Complétez et copiez : ce message s'envoie tel quel.":"Complétez les champs, puis envoyez le prompt à l'IA."}</p>
    ${fs.map((f,n)=>`<label for="f${n}">${esc(f.charAt(0).toUpperCase()+f.slice(1))}</label>${f==="langue"?`<input type="text" id="f${n}" data-f="langue" list="langs" value="${esc(values.langue||"")}"><datalist id="langs">${LANGS.map(l=>`<option value="${esc(l)}"></option>`).join("")}</datalist><p class="hint">Choisissez dans la liste ou tapez n'importe quelle langue.</p>`:long(f)?`<textarea id="f${n}" data-f="${esc(f)}">${esc(values[f]||"")}</textarea>`:`<input type="text" id="f${n}" data-f="${esc(f)}" value="${esc(values[f]||"")}" autocomplete="off">`}`).join("")}
@@ -388,7 +412,27 @@ function openProfile(){
    <form id="pform">
    ${PROFILE_FIELDS.map(([k,l,ph])=>`<label for="p_${k}">${l}</label>${k==="services"?`<textarea id="p_${k}" data-p="${k}" placeholder="${esc(ph)}">${esc(profile[k]||"")}</textarea>`:`<input type="${k==="telephone"?"tel":k==="lienavis"?"url":"text"}" id="p_${k}" data-p="${k}" placeholder="${esc(ph)}" value="${esc(profile[k]||"")}">`}`).join("")}
    <div class="actions"><button class="btn-main" type="submit">Enregistrer</button>${Object.values(profile).some(Boolean)?`<button type="button" class="btn-text" id="clearP">Effacer mes informations</button>`:""}</div>
-   </form>`);
+   </form>
+   <div class="transfer">
+     <h3>Changer d'appareil</h3>
+     <p class="hint">Envoyez-vous un lien (par WhatsApp ou email) et ouvrez-le sur l'autre téléphone ou ordinateur : vos informations et vos favoris y sont copiés. Le lien contient les informations de votre entreprise.</p>
+     <button type="button" class="btn-link" id="exportP">${navigator.share?"Envoyer vers un autre appareil":"Copier le lien de transfert"}</button>
+     <label for="importCode">Ou collez ici un lien de transfert reçu</label>
+     <textarea id="importCode" rows="2" placeholder="https://…#import=…"></textarea>
+     <button type="button" class="btn-link" id="importP">Importer</button>
+   </div>`);
+  $("#exportP").addEventListener("click",()=>{
+    const cur={};document.querySelectorAll("[data-p]").forEach(el=>{if(el.value.trim())cur[el.dataset.p]=el.value.trim()});
+    if(!Object.keys(cur).length){toast("Renseignez d'abord votre entreprise");return}
+    const link=transferLink({...profile,...cur});
+    if(navigator.share)navigator.share({title:"Assistant IA Artisan",text:"Mon entreprise pour Assistant IA Artisan : ouvrez ce lien sur l'autre appareil.",url:link}).catch(()=>{});
+    else copy(link,"Lien copié : envoyez-le-vous");
+  });
+  $("#importP").addEventListener("click",()=>{
+    const d=readTransfer($("#importCode").value);
+    if(!d){toast("Lien ou code non reconnu");return}
+    applyTransfer(d);
+  });
   $("#pform").addEventListener("submit",e=>{
     e.preventDefault();
     document.querySelectorAll("[data-p]").forEach(el=>profile[el.dataset.p]=el.value.trim());
@@ -399,6 +443,29 @@ function openProfile(){
     profile={};saveProfile();closeSheet();renderList();toast("Informations effacées");
   });
 }
+// Transfert : {v, profile, favs} en JSON, encodé en base64 (URL) après #import=
+function b64e(str){const b=new TextEncoder().encode(str);let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(str){const s=atob(str.replace(/-/g,"+").replace(/_/g,"/"));return new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))}
+function transferLink(p){return location.origin+location.pathname+"#import="+b64e(JSON.stringify({v:1,profile:p,favs}))}
+function readTransfer(text){
+  const m=String(text).trim().match(/(?:#import=)?([A-Za-z0-9_-]{8,})\s*$/);
+  if(!m)return null;
+  try{
+    const d=JSON.parse(b64d(m[1]));
+    if(!d||d.v!==1||typeof d.profile!=="object")return null;
+    const clean={};PROFILE_FIELDS.forEach(([k])=>{if(typeof d.profile[k]==="string")clean[k]=d.profile[k].slice(0,500)});
+    const okFavs=Array.isArray(d.favs)?d.favs.filter(f=>typeof f==="string"&&/^[pm]\d+$/.test(f)&&(f[0]==="p"?P[+f.slice(1)]:M[+f.slice(1)])):[];
+    return {profile:clean,favs:okFavs};
+  }catch(e){return null}
+}
+function applyTransfer(d){
+  const name=d.profile.entreprise||d.profile.prenom||"votre entreprise";
+  if(Object.values(profile).some(Boolean)&&!confirm(`Remplacer les informations de cet appareil par celles de « ${name} » ?`))return;
+  profile=d.profile;saveProfile();
+  favs=[...new Set([...favs,...d.favs])];store.set("aia-favs",favs);
+  closeSheet();renderCats();renderList();toast("Informations importées");
+}
+
 function copy(text,msg){
   const done=()=>msg&&toast(msg);
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}else fallback(text,done);
@@ -433,6 +500,16 @@ function applyTheme(){
 $("#theme").addEventListener("click",()=>{theme=theme==="auto"?"light":theme==="light"?"dark":"auto";store.set("aia-theme",theme);applyTheme();toast(THEMES[theme])});
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 applyTheme();
+
+$("#nbP").textContent=P.length;
+
+// Lien de transfert ouvert sur un nouvel appareil : …/#import=…
+(function(){
+  if(!location.hash.startsWith("#import="))return;
+  const d=readTransfer(location.hash);
+  history.replaceState(null,"",location.pathname+location.search);
+  if(d)applyTransfer(d);else toast("Lien de transfert invalide");
+})();
 
 // Lien direct vers un prompt : …/#p12 ou …/#m3
 (function(){
