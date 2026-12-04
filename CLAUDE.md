@@ -3,7 +3,7 @@
 Application web installable (PWA) qui accompagne le « Kit Assistant IA pour Artisans & PME de services » vendu sur ArtisanEase (Shopify), Gumroad et Etsy.
 
 ## Ce que fait l'app
-- 63 prompts en français pour artisans et PME de services, classés par catégorie (Répondre, Devis, Relances, Réseaux sociaux, Avis, Par métier…) : les 50 du kit + 13 « Par métier » (plomberie, chauffage, électricité, peinture, jardin, nettoyage, menuiserie, toiture). Le nombre affiché dans l'en-tête se calcule tout seul.
+- 63 prompts en français pour artisans et PME de services, classés par catégorie (Répondre, Devis, Relances, Réseaux sociaux, Avis, Par métier…) : les 50 du kit + 13 « Par métier » (plomberie, chauffage, électricité, peinture, jardin, nettoyage, menuiserie, toiture). L'en-tête affiche « 50 prompts … » puis « + 13 prompts bonus par métier » (calculé tout seul : les prompts de catégorie `met` comptent comme bonus).
 - Ajouter un prompt : une ligne `[catégorie, titre, sous-titre, texte avec [champs]]` à la fin du tableau `P` (ne pas insérer au milieu : les favoris, récents et liens `#p12` utilisent la position).
 - « Mon entreprise » : l'utilisateur renseigne son entreprise une fois et les prompts se remplissent automatiquement.
 - Boutons pour ouvrir le prompt directement dans ChatGPT ou Claude.
@@ -11,7 +11,7 @@ Application web installable (PWA) qui accompagne le « Kit Assistant IA pour Art
 - Messages prêts : ouverture directe dans WhatsApp, la messagerie ou le partage du téléphone.
 - Transfert vers un autre appareil (« Mon entreprise » → Changer d'appareil) : lien `#import=…` contenant le profil et les favoris.
 - Thème automatique, clair ou sombre (lien en bas de page).
-- Lien direct vers un prompt : `#p0` à `#p49` (prompts), `#m0` à `#m7` (messages prêts).
+- Lien direct vers un prompt : `#p0` à `#p62` (prompts, numéro affiché moins 1), `#m0` à `#m7` (messages prêts).
 - Fonctionne hors ligne après la première visite (service worker) et s'installe sur l'écran d'accueil.
 
 ## Structure
