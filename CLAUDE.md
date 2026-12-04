@@ -1,0 +1,27 @@
+# Assistant IA Artisan
+
+Application web installable (PWA) qui accompagne le « Kit Assistant IA pour Artisans & PME de services » vendu sur ArtisanEase (Shopify), Gumroad et Etsy.
+
+## Ce que fait l'app
+- 50 prompts en français pour artisans et PME de services, classés par catégorie (Répondre, Devis, Relances, Réseaux sociaux, Avis…).
+- « Mon entreprise » : l'utilisateur renseigne son entreprise une fois et les prompts se remplissent automatiquement.
+- Boutons pour ouvrir le prompt directement dans ChatGPT ou Claude.
+- Fonctionne hors ligne après la première visite (service worker) et s'installe sur l'écran d'accueil.
+
+## Structure
+- `index.html` : toute l'app (HTML, CSS et JS dans un seul fichier).
+- `sw.js` : service worker (cache hors ligne). **Changez `CACHE` (ex. `ia-artisan-v2`) à chaque mise en ligne**, sinon les utilisateurs gardent l'ancienne version.
+- `manifest.webmanifest` + `icon-*.png` : installation sur téléphone.
+- `fonts/` : polices Barlow hébergées localement (pas de Google Fonts, pour le mode hors ligne).
+
+## Règles
+- Pas de build : HTML/CSS/JS statique, déployé tel quel sur Netlify (assistant-ia-artisan.netlify.app).
+- Interface et textes en français.
+- Mobile d'abord (testez à 390 px de large).
+- Les exemples restent génériques : ne jamais citer EcoSolutions ni un client réel.
+
+## Tester en local
+```
+python3 -m http.server 8000
+```
+puis ouvrir http://localhost:8000
