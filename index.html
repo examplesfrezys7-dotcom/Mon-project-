@@ -37,6 +37,7 @@
   --chip:#26313A; --ok:#5BC08A;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
 .wrap{max-width:720px;margin:0 auto;padding:20px 18px 120px}
@@ -46,6 +47,7 @@ h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:500;font-size
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .btn-ghost{background:none;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:600;font-size:.9rem;white-space:nowrap}
+#openProfile.done::before{content:"✓ ";color:var(--ok)}
 .profile-alert{background:var(--surface);border-left:6px solid var(--accent);padding:14px 16px;margin-bottom:20px;border-radius:4px}
 .profile-alert p{margin:0 0 10px}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -18px 18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
@@ -142,6 +144,7 @@ button.btn-link{width:100%;background:none;font:inherit;font-weight:600}
 
   <footer>
     L'IA vous fait gagner du temps, elle ne remplace pas votre relecture : vérifiez toujours prix et dates avant d'envoyer.    <span id="demo"><br><br>Vous voulez que l'IA réponde à vos clients automatiquement ? <a href="#" id="demoLink">Demander une démonstration gratuite</a></span>
+    <br><button class="btn-text" id="theme" type="button"></button>
   </footer>
 </div>
 
@@ -280,17 +283,19 @@ function renderList(){
   $("#cats").classList.toggle("dim",!!q);
   $("#list").innerHTML=rows.length?rows.map(r=>`<li class="item" data-cat="${r.c}"><button data-k="${r.k}" data-i="${r.i}"><span class="num">${r.k==="p"?r.i+1:"✉"}</span><span><span class="t">${esc(r.t)}</span>${isFav(r.k,r.i)?`<span class="star" aria-label="favori">★</span>`:""}<span class="d">${esc(r.d)}</span></span></button></li>`).join(""):`<li class="item empty">Aucun résultat pour « ${esc(raw)} ». Essayez « devis », « avis » ou « relance ».</li>`;
   $("#count").textContent=q?`${rows.length} résultat${rows.length>1?"s":""}`:"";
-  $("#profileAlert").hidden=!!(profile.entreprise||profile.metier);
+  const hasP=!!(profile.entreprise||profile.metier);
+  $("#profileAlert").hidden=hasP;
+  $("#openProfile").classList.toggle("done",hasP);
 }
 
-function openSheet(html,c){
+function openSheet(html,c,hash){
   const sh=$("#sheet");
   if(c)sh.dataset.cat=c;else delete sh.dataset.cat;
   $("#sheetBody").innerHTML=html;
   sh.scrollTop=0;
   if(!sheetOpen){
     lastFocus=document.activeElement;
-    try{history.pushState({aiaSheet:1},"")}catch(e){}
+    try{history.pushState({aiaSheet:1},"",hash?"#"+hash:location.pathname+location.search)}catch(e){}
   }
   sheetOpen=true;
   sh.inert=false;sh.classList.add("open");$("#bg").classList.add("open");
@@ -340,7 +345,7 @@ function openItem(k,i){
      ${isWa?`<a class="btn-link" id="wa" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>`:""}
      ${isMail?`<a class="btn-link" id="mail">Ouvrir dans ma messagerie</a>`:""}
      ${isMsg&&navigator.share?`<button class="btn-link" id="share" type="button">Partager…</button>`:""}
-   </div>`,isMsg?"msg":P[i][0]);
+   </div>`,isMsg?"msg":P[i][0],keyOf(k,i));
   const build=(html)=>{
     let out=tpl.replace(/\[([^\]]+)\]/g,(m,f)=>{const v=(values[f]||"").trim(); return html?(v?esc(v):`<mark>[${esc(f)}]</mark>`):(v||m)});
     if(!isMsg&&$("#ctx")&&$("#ctx").checked){const c=context(); out=(html?esc(c):c)+out}
@@ -415,6 +420,28 @@ document.addEventListener("keydown",e=>{
 if(DEMO_URL){$("#demoLink").href=DEMO_URL;$("#demoLink").target="_blank";$("#demoLink").rel="noopener"}else $("#demo").hidden=true;
 $("#sheet").inert=true;
 renderCats();renderList();
+
+// Thème : auto (selon le téléphone) → clair → sombre
+const THEMES={auto:"Thème : automatique",light:"Thème : clair",dark:"Thème : sombre"};
+let theme=store.get("aia-theme","auto");
+function applyTheme(){
+  if(theme==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;
+  const b=$("#theme");b.textContent=THEMES[theme]+" (changer)";
+  const dark=theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.querySelector('meta[name="theme-color"]').content=dark?"#141B20":"#1D2A33";
+}
+$("#theme").addEventListener("click",()=>{theme=theme==="auto"?"light":theme==="light"?"dark":"auto";store.set("aia-theme",theme);applyTheme();toast(THEMES[theme])});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+applyTheme();
+
+// Lien direct vers un prompt : …/#p12 ou …/#m3
+(function(){
+  const m=location.hash.match(/^#([pm])(\d+)$/);
+  if(!m)return;
+  const k=m[1],i=+m[2];
+  history.replaceState(null,"",location.pathname+location.search);
+  if((k==="p"&&P[i])||(k==="m"&&M[i]))openItem(k,i);
+})();
 
 (function(){
   if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}

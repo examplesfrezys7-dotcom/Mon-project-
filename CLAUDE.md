@@ -8,6 +8,8 @@ Application web installable (PWA) qui accompagne le « Kit Assistant IA pour Art
 - Boutons pour ouvrir le prompt directement dans ChatGPT ou Claude.
 - Favoris (★), recherche sans accents, champs déjà saisis réutilisés pendant la session.
 - Messages prêts : ouverture directe dans WhatsApp, la messagerie ou le partage du téléphone.
+- Thème automatique, clair ou sombre (lien en bas de page).
+- Lien direct vers un prompt : `#p0` à `#p49` (prompts), `#m0` à `#m7` (messages prêts).
 - Fonctionne hors ligne après la première visite (service worker) et s'installe sur l'écran d'accueil.
 
 ## Structure
