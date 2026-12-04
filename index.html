@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assistant IA Artisan</title>
+<meta name="description" content="50 prompts IA en français pour artisans et PME de services : répondre, chiffrer, relancer, gérer les avis Google. + des prompts bonus par métier.">
+<meta name="theme-color" content="#1D2A33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IA Artisan">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2)}
+@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2)}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2)}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2)}
+
+:root{
+  --bg:#EEF0ED; --surface:#FFFFFF; --ink:#1D2A33; --muted:#5B6B73; --line:#D3D8D4;
+  --accent:#F2B705; --accent-ink:#1D2A33; --chip:#E1E5E1; --ok:#2E7D4F;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141B20; --surface:#1D262D; --ink:#E8ECEA; --muted:#9AA8AE; --line:#2E3A42;
+    --chip:#26313A; --ok:#5BC08A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141B20; --surface:#1D262D; --ink:#E8ECEA; --muted:#9AA8AE; --line:#2E3A42;
+  --chip:#26313A; --ok:#5BC08A;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 120px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:8px 0 22px}
+h1{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:2.4rem;line-height:1;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-family:"Barlow",sans-serif;font-weight:500;font-size:.95rem;color:var(--muted);letter-spacing:0;margin-top:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-ghost{background:none;border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:600;font-size:.9rem;white-space:nowrap}
+#openProfile.done::before{content:"✓ ";color:var(--ok)}
+#nbBonus{display:block}
+.profile-alert{background:var(--surface);border-left:6px solid var(--accent);padding:14px 16px;margin-bottom:20px;border-radius:4px}
+.profile-alert p{margin:0 0 10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -18px 18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:none;background:var(--chip);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.95rem}
+.cat[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.search{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:14px}
+.list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.item{border-bottom:1.5px solid var(--line)}
+.item button{display:flex;width:100%;text-align:left;background:none;border:none;padding:15px 2px;gap:14px;align-items:baseline}
+.num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.15rem;color:var(--muted);min-width:1.8em}
+.item .t{font-weight:600}
+.item .d{display:block;color:var(--muted);font-size:.92rem;font-weight:400}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,15,18,.5);display:none;z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92%;overflow:auto;overscroll-behavior:contain;visibility:hidden;background:var(--surface);border-radius:16px 16px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));z-index:11;transform:translateY(105%);transition:transform .25s ease,visibility 0s linear .25s;max-width:720px;margin:0 auto}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s ease}
+.sheet-bg.open{display:block}
+@media (prefers-reduced-motion: reduce){.sheet{transition:none}}
+.sheet h2{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;line-height:1.1;margin:0 0 4px}
+.sheet .sub{color:var(--muted);margin:0 0 18px}
+.close{position:absolute;right:14px;top:14px;border:none;background:var(--chip);border-radius:50%;width:38px;height:38px;font-size:1.2rem;line-height:1}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=url],textarea,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:90px;resize:vertical}
+.toggle{display:flex;gap:10px;align-items:center;margin:16px 0 4px;font-weight:500}
+.toggle input{width:20px;height:20px;accent-color:var(--ink)}
+.preview{white-space:pre-wrap;background:var(--bg);border:1.5px dashed var(--line);border-radius:8px;padding:14px;font-size:.95rem;margin-top:16px}
+.preview mark{background:var(--accent);color:var(--accent-ink);border-radius:3px;padding:0 3px}
+.actions{display:grid;gap:10px;margin-top:18px}
+.btn-main{border:none;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem;padding:15px;border-radius:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-link{display:block;text-align:center;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);padding:12px;border-radius:10px;font-weight:600}
+.toast{position:fixed;left:50%;width:max-content;max-width:calc(100% - 32px);text-align:center;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+.hint{color:var(--muted);font-size:.88rem;margin-top:8px}
+footer{margin-top:40px;color:var(--muted);font-size:.9rem;border-top:1.5px solid var(--line);padding-top:16px}
+footer a{color:var(--ink);font-weight:600}
+
+[data-cat="rep"]{--c:#1F6FB2;--ct:#E3EEF8}
+[data-cat="dev"]{--c:#2E7D4F;--ct:#E2F1E8}
+[data-cat="rel"]{--c:#A8520F;--ct:#FBEBDD}
+[data-cat="mkt"]{--c:#7A4BB0;--ct:#EFE6F8}
+[data-cat="avis"]{--c:#8A6500;--ct:#FBF1D2}
+[data-cat="msg"]{--c:#127A7A;--ct:#DDF1F1}
+[data-cat="met"]{--c:#9A3B3B;--ct:#F6E3E3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-cat]{--ct:color-mix(in srgb,var(--c) 22%,#1D262D)}
+:root:not([data-theme="light"]) [data-cat="rep"]{--c:#6AAEE8}:root:not([data-theme="light"]) [data-cat="dev"]{--c:#6CC794}:root:not([data-theme="light"]) [data-cat="rel"]{--c:#F0995A}:root:not([data-theme="light"]) [data-cat="mkt"]{--c:#B793E6}:root:not([data-theme="light"]) [data-cat="avis"]{--c:#E8C04A}:root:not([data-theme="light"]) [data-cat="msg"]{--c:#5CC7C7}:root:not([data-theme="light"]) [data-cat="met"]{--c:#E89090}}
+:root[data-theme="dark"] [data-cat]{--ct:color-mix(in srgb,var(--c) 22%,#1D262D)}
+:root[data-theme="dark"] [data-cat="rep"]{--c:#6AAEE8}:root[data-theme="dark"] [data-cat="dev"]{--c:#6CC794}:root[data-theme="dark"] [data-cat="rel"]{--c:#F0995A}:root[data-theme="dark"] [data-cat="mkt"]{--c:#B793E6}:root[data-theme="dark"] [data-cat="avis"]{--c:#E8C04A}:root[data-theme="dark"] [data-cat="msg"]{--c:#5CC7C7}:root[data-theme="dark"] [data-cat="met"]{--c:#E89090}
+.cat[data-cat]{background:var(--ct);color:var(--c)}
+.cat[data-cat][aria-pressed="true"]{background:var(--c);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cat[data-cat][aria-pressed="true"]{color:#141B20}}
+:root[data-theme="dark"] .cat[data-cat][aria-pressed="true"]{color:#141B20}
+[data-cat="fav"],[data-cat="rec"]{--c:var(--ink);--ct:var(--chip)}
+.cat[data-cat="fav"][aria-pressed="true"],.cat[data-cat="rec"][aria-pressed="true"]{color:var(--bg)}
+.cats.dim .cat[aria-pressed="true"]{opacity:.55}
+html.locked{overflow:hidden}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;padding-right:48px}
+.sheet-head h2{flex:1}
+.fav{flex:none;border:none;background:none;font-size:1.6rem;line-height:1;padding:4px 6px;color:var(--muted);border-radius:8px}
+.fav[aria-pressed="true"]{color:#C99A00}
+.star{color:#C99A00;margin-left:6px;font-size:.9rem}
+.btn-text{background:none;border:none;color:var(--muted);text-decoration:underline;padding:8px 0 0;font-size:.9rem;font-weight:500}
+.btn-text.inline{padding:0;font-size:inherit;color:var(--ink);font-weight:600}
+.transfer{margin-top:28px;padding-top:6px;border-top:1.5px solid var(--line)}
+.transfer h3{font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;margin:14px 0 4px}
+.transfer .btn-link{margin-top:10px}
+.item.empty{padding:16px 2px;color:var(--muted)}
+.count{color:var(--muted);font-size:.88rem;margin:-8px 0 8px;min-height:0}
+.count:empty{display:none}
+button.btn-link{width:100%;background:none;font:inherit;font-weight:600}
+.item button{min-height:48px}
+.item[data-cat]{border-left:5px solid var(--c);padding-left:12px}
+.item[data-cat] .num{color:var(--c)}
+.sheet[data-cat]{border-top:8px solid var(--c)}
+.sheet[data-cat] h2{color:var(--c)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Assistant IA Artisan<small><span id="nbP">50</span> prompts prêts pour répondre, chiffrer et relancer<span id="nbBonus"></span></small></h1>
+    <button class="btn-ghost" id="openProfile">Mon entreprise</button>
+  </header>
+
+  <div class="profile-alert" id="profileAlert" hidden>
+    <p>Renseignez votre entreprise une fois : les prompts se remplissent ensuite automatiquement.</p>
+    <button class="btn-main" id="openProfile2" style="padding:10px 16px;font-size:.95rem">Renseigner mon entreprise</button>
+  </div>
+
+  <div id="installHint" hidden style="margin:0 0 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem">
+<strong>Installer l'application :</strong> <span id="installText"></span>
+<button id="installBtn" class="btn-main" hidden style="display:block;width:100%;margin-top:10px;padding:11px">Installer sur cet appareil</button>
+<button id="installClose" style="background:none;border:none;color:var(--muted);text-decoration:underline;padding:6px 0 0;font-size:.88rem">Plus tard</button></div>
+  <nav class="cats" id="cats" aria-label="Catégories"></nav>
+  <input class="search" id="search" type="search" placeholder="Chercher : devis, avis, plomberie…" autocomplete="off" aria-label="Chercher un prompt">
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="list" id="list"></ul>
+
+  <footer>
+    L'IA vous fait gagner du temps, elle ne remplace pas votre relecture : vérifiez toujours prix et dates avant d'envoyer.    <span id="demo"><br><br>Vous voulez que l'IA réponde à vos clients automatiquement ? <a href="#" id="demoLink">Demander une démonstration gratuite</a></span>
+    <br><button class="btn-text" id="theme" type="button"></button>
+  </footer>
+</div>
+
+<div class="sheet-bg" id="bg"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <button class="close" id="close" aria-label="Fermer">×</button>
+  <div id="sheetBody"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CATS=[
+ {id:"rep",name:"Répondre"},{id:"dev",name:"Devis"},{id:"rel",name:"Relances"},
+ {id:"mkt",name:"Réseaux sociaux"},{id:"avis",name:"Avis Google"},{id:"met",name:"Par métier"},{id:"msg",name:"Messages prêts"}
+];
+const P=[
+ ["rep","Première réponse à une demande","Remercier, poser les bonnes questions, proposer une visite","Voici le message d'un client : [message du client]. Rédige une réponse courte qui remercie, pose les 2 ou 3 questions nécessaires pour faire un devis et propose un créneau de visite."],
+ ["rep","Demander des photos","Estimer sans se déplacer","Rédige un message poli qui demande au client d'envoyer 2 à 3 photos de [zone à traiter] pour estimer le prix sans déplacement."],
+ ["rep","Donner un prix indicatif","Une fourchette et ce qui la fait varier","Le client demande un prix pour [service]. Notre fourchette habituelle est [fourchette de prix en CHF]. Rédige une réponse qui donne cette fourchette et explique ce qui fait varier le prix."],
+ ["rep","Client pressé","Urgence et disponibilité honnête","Un client veut une intervention urgente pour [problème]. Notre prochaine disponibilité est [date]. Rédige une réponse rassurante et honnête."],
+ ["rep","Client hors zone","Refuser en laissant une bonne impression","Un client de [ville du client] nous contacte, mais nous n'intervenons pas dans cette région. Rédige un refus aimable qui laisse une bonne impression."],
+ ["rep","Service non proposé","Dire non et proposer autre chose","Le client demande [service demandé]. Nous ne le faisons pas. Rédige une réponse polie qui l'explique et propose ce que nous pouvons faire."],
+ ["rep","Résumer un message vocal","La demande en 3 points + une réponse","Voici la transcription d'un message vocal : [transcription]. Résume la demande en 3 points et propose une réponse."],
+ ["rep","Client qui trouve trop cher","Défendre la valeur sans baisser le prix","Le client trouve notre devis de [montant] trop cher. Rédige une réponse qui explique la valeur de notre travail sans baisser le prix, et propose une option plus simple si possible."],
+ ["rep","Question technique","Expliquer simplement, sans jargon","Le client demande : [question du client]. Explique la réponse simplement, en 4 phrases maximum, sans jargon."],
+ ["rep","Réponse hors horaires","Message automatique soir et week-end","Rédige un message automatique pour le soir et le week-end, qui confirme la réception et indique que nous répondrons [quand]."],
+ ["rep","Traduire une réponse","14 langues suggérées + toute autre langue","Traduis cette réponse en [langue], en gardant un ton professionnel : [texte à traduire]"],
+ ["rep","FAQ de mon entreprise","10 questions fréquentes pour le site ou Google","À partir de nos services, rédige les 10 questions les plus fréquentes de nos clients avec des réponses courtes, pour notre site ou notre fiche Google."],
+ ["dev","Devis complet","Postes, total, validité, conditions","Rédige un devis pour [nom du client] : travaux [description des travaux], quantité [surface ou quantité], prix unitaire [prix unitaire CHF], TVA [oui ou non]. Présente-le avec les postes, le total, la validité de 30 jours et les conditions de paiement."],
+ ["dev","Décrire les travaux","5 lignes claires pour un non-spécialiste","Décris en 5 lignes professionnelles les travaux suivants, pour qu'un client non spécialiste comprenne : [description des travaux]."],
+ ["dev","Trois formules de prix","Essentiel, Confort, Premium","Pour [service], propose trois formules (Essentiel, Confort, Premium) avec ce qui est inclus dans chacune. Nos prix : [vos prix]."],
+ ["dev","Email d'envoi du devis","Court, avec invitation aux questions","Rédige un email court pour accompagner le devis de [description des travaux] en pièce jointe, qui rappelle le point principal et invite à poser des questions."],
+ ["dev","Conditions générales simples","Acompte, annulation, météo, garantie","Rédige des conditions simples pour nos devis : acompte, annulation, météo, accès au chantier, garantie. Maximum 8 points."],
+ ["dev","Justifier un prix","Matériel, temps, assurance, garantie","Explique en 4 points pourquoi notre prix de [montant] pour [service] est justifié : matériel, temps, assurance, garantie."],
+ ["dev","Offre saisonnière","Un avantage clair et une vraie date limite","Crée une offre de [saison] pour [service], avec un avantage clair et une date limite réelle au [date limite]."],
+ ["dev","Contrat d'entretien annuel","Fréquence, prix, avantages","Propose une formule d'entretien annuel pour [service] : fréquence, prix, avantages pour le client."],
+ ["dev","Vérifier un devis","Oublis, erreurs de calcul, flou","Relis ce devis et signale les oublis, les erreurs de calcul ou les formulations peu claires : [devis à vérifier]"],
+ ["dev","Devis refusé","Remercier et comprendre pourquoi","Le client a refusé notre devis. Rédige un message court qui le remercie, demande poliment la raison et laisse la porte ouverte."],
+ ["rel","Relance devis à 3 jours","Courte et amicale","Rédige une relance courte et amicale pour un devis envoyé il y a 3 jours à [nom du client] pour [description des travaux]."],
+ ["rel","Relance devis à 10 jours","Plus directe, propose un appel","Rédige une deuxième relance pour le devis de [nom du client], plus directe, qui propose un appel de 5 minutes pour répondre aux questions."],
+ ["rel","Dernière relance","Clôturer sans pression","Rédige un dernier message à [nom du client] qui indique que nous clôturons le dossier, sans pression, en laissant la porte ouverte."],
+ ["rel","Confirmer un rendez-vous","Date, heure, ce qu'il faut préparer","Rédige un message de confirmation pour une intervention le [date] à [heure] à [adresse], avec ce que le client doit préparer."],
+ ["rel","Rappel la veille","Court et pratique","Rédige un rappel court envoyé la veille de l'intervention prévue à [heure]."],
+ ["rel","Retard ou report","Excuse honnête et deux nouvelles dates","Nous devons décaler l'intervention de [nom du client] à cause de [raison]. Rédige un message d'excuse honnête qui propose [deux nouvelles dates]."],
+ ["rel","Après l'intervention","Résumé et conseil d'entretien","Rédige un message de remerciement après les travaux de [description des travaux], qui résume ce qui a été fait et donne un conseil d'entretien."],
+ ["rel","Facture impayée, 1er rappel","Poli","Rédige un premier rappel poli pour la facture n° [numéro de facture] de [montant], échue le [date d'échéance]."],
+ ["rel","Facture impayée, 2e rappel","Ferme mais courtois","Rédige un deuxième rappel ferme mais courtois pour la facture n° [numéro de facture] de [montant], avec un nouveau délai de 10 jours."],
+ ["rel","Réactiver un ancien client","Proposer l'entretien","Rédige un message pour un client servi il y a [nombre de mois] mois pour [service], qui rappelle que l'entretien est conseillé et propose un créneau."],
+ ["mkt","Calendrier du mois","12 publications avec idées de photos","Crée un calendrier de 12 publications pour le mois de [mois] : sujet, texte court et idée de photo pour chacune."],
+ ["mkt","Publication avant/après","Facebook et Instagram","Rédige une publication Facebook et Instagram pour une photo avant/après de [description des travaux] à [lieu], avec un appel à l'action."],
+ ["mkt","Conseil de saison","Utile, applicable par le client","Rédige un conseil pratique de saison sur [sujet] que nos clients peuvent appliquer eux-mêmes."],
+ ["mkt","Script vidéo 30 secondes","TikTok ou Reels, accroche forte","Écris un script de vidéo de 30 secondes pour TikTok ou Reels qui montre [description des travaux], avec une accroche dans les 3 premières secondes."],
+ ["mkt","Présenter un membre de l'équipe","Humain et chaleureux","Rédige une publication qui présente [prénom], [rôle], de façon humaine et chaleureuse."],
+ ["mkt","Erreurs à éviter","5 erreurs fréquentes des propriétaires","Liste 5 erreurs fréquentes que font les propriétaires concernant [sujet], avec une phrase d'explication pour chacune."],
+ ["mkt","Description fiche Google","750 caractères maximum","Rédige la description de notre fiche Google Business (750 caractères maximum) avec nos services et notre zone d'intervention."],
+ ["mkt","Post Google Business","Actualité, offre ou chantier récent","Rédige un post court pour notre fiche Google sur [actualité, offre ou travaux récents]."],
+ ["mkt","Message pour un groupe local","Utile, pas commercial","Rédige un message non commercial pour un groupe Facebook de [ville], qui partage un conseil utile et mentionne discrètement notre activité."],
+ ["mkt","Page web d'un service","Problème, solution, prix, action","Rédige le texte d'une page web pour notre service [service] : problème du client, solution, déroulement, prix indicatif, appel à l'action."],
+ ["avis","Demander un avis par SMS","2 phrases et le lien","Rédige un SMS de 2 phrases qui remercie le client et lui demande un avis Google avec ce lien : [lien d'avis Google]"],
+ ["avis","Demander un avis par email","Aider une entreprise locale","Rédige un email court qui demande un avis Google, en expliquant que cela aide une petite entreprise locale. Lien : [lien d'avis Google]"],
+ ["avis","Carte de remerciement","Avec QR code vers les avis","Rédige un texte pour une petite carte laissée au client après l'intervention, avec un QR code vers notre page d'avis."],
+ ["avis","Répondre à un avis 5 étoiles","Personnalisé, sans exagérer","Rédige une réponse personnalisée à cet avis positif : [avis du client]. Mentionne le type de travaux et la ville, sans exagérer."],
+ ["avis","Répondre à un avis moyen","Reconnaître et améliorer","Rédige une réponse à cet avis de 3 étoiles : [avis du client]. Remercie, reconnais le point soulevé et explique ce que nous améliorons."],
+ ["avis","Répondre à un avis négatif","Calme, proposer un appel","Rédige une réponse calme et professionnelle à cet avis négatif : [avis du client]. Ne te justifie pas trop, propose de régler le problème par téléphone au [téléphone]."],
+ ["avis","Avis injuste ou faux","Réponse neutre et courte","Cet avis semble venir de quelqu'un qui n'est pas notre client : [avis du client]. Rédige une réponse neutre et courte."],
+ ["avis","Transformer les avis en posts","3 publications à partir de vos avis","À partir de ces avis clients : [avis clients], rédige 3 publications pour nos réseaux sociaux qui les mettent en valeur."],
+ ["met","Plomberie : diagnostic d'une fuite","5 questions + les gestes en attendant","Un client signale ce problème : [description de la fuite]. Rédige 5 questions simples pour diagnostiquer à distance, puis les gestes de sécurité à faire en attendant notre arrivée (couper l'eau, protéger le sol…)."],
+ ["met","Chauffage : rappel d'entretien annuel","Sécurité, consommation, garantie","Rédige un message qui rappelle l'entretien annuel de [chaudière, pompe à chaleur ou chauffe-eau], explique en 3 points pourquoi c'est utile (sécurité, consommation, garantie) et propose un créneau en [mois]."],
+ ["met","Chauffage : questions sur la pompe à chaleur","6 questions-réponses pour les clients","Rédige 6 questions-réponses simples sur [équipement] pour nos clients : fonctionnement, entretien, coûts, durée de vie et subventions possibles (en précisant de vérifier les aides auprès du canton)."],
+ ["met","Électricité : expliquer une mise en conformité","Rassurer sans faire peur","Un client demande pourquoi il faut faire [travaux de mise en conformité]. Explique simplement les risques actuels et ce que l'intervention change, sans faire peur, en 5 phrases maximum."],
+ ["met","Électricité : conseils pour économiser","6 conseils dont 2 que vous réalisez","Rédige 6 conseils concrets pour réduire la consommation d'électricité d'un [type de logement], dont 2 que notre entreprise peut réaliser pour le client."],
+ ["met","Peinture : aider à choisir les couleurs","4 questions et 3 ambiances","Un client hésite sur la couleur de [pièce]. Pose-lui 4 questions utiles, puis propose 3 ambiances de couleurs adaptées avec leurs avantages."],
+ ["met","Peinture : préparer le chantier","Ce que le client fait avant votre arrivée","Rédige un message qui explique au client comment préparer [pièces concernées] avant notre arrivée le [date] : meubles, objets fragiles, accès, animaux, aération."],
+ ["met","Jardin : calendrier d'entretien sur 12 mois","Ce que le client fait, ce que vous proposez","Crée un calendrier d'entretien sur 12 mois pour un jardin de [taille et type de jardin] en Suisse romande, en séparant ce que le client peut faire lui-même et ce que nous proposons."],
+ ["met","Jardin : offre de déneigement","Passages, horaires, prix","Rédige une offre de déneigement pour l'hiver [saison] : surface ou accès [surface ou accès à dégager], nombre de passages, horaires d'intervention, prix [prix]. Termine par une date limite pour réserver."],
+ ["met","Nettoyage : fin de bail avec garantie","Inclus, à faire par le client, prix","Présente notre nettoyage de fin de bail avec garantie de remise de l'appartement : ce qui est inclus, ce que le client doit faire avant, et le prix pour un [nombre de pièces] pièces : [prix]."],
+ ["met","Nettoyage : checklist pour l'équipe","Pièce par pièce, à cocher","Crée une checklist de nettoyage pièce par pièce pour [type de lieu], que notre équipe peut cocher sur place."],
+ ["met","Menuiserie : expliquer un délai","Étapes honnêtes et date réaliste","Le client s'étonne du délai de [délai] pour [travaux]. Explique honnêtement les étapes (commande, fabrication, séchage, pose) et donne une date réaliste."],
+ ["met","Toiture et façade : rapport d'inspection","Constat, urgence, travaux conseillés","À partir de ces notes prises sur place : [notes d'inspection], rédige un rapport clair pour le client : constat, niveau d'urgence (faible, moyen, élevé) et travaux recommandés, sans jargon."]
+];
+const M=[
+ ["WhatsApp : première réponse","Bonjour [prénom du client], merci pour votre message ! Pour vous faire un devis précis, pourriez-vous m'envoyer 2 ou 3 photos de [zone à traiter] et votre adresse ? Je vous réponds aujourd'hui encore. Belle journée, [votre prénom] – [nom de l'entreprise]"],
+ ["WhatsApp : confirmation","Bonjour [prénom du client], je vous confirme notre passage le [date] vers [heure] à [adresse]. Merci de [ce que le client doit préparer]. À bientôt ! [votre prénom]"],
+ ["WhatsApp : rappel la veille","Bonjour [prénom du client], petit rappel : nous passons demain vers [heure]. Tout est toujours en ordre de votre côté ? Merci et à demain !"],
+ ["WhatsApp : après l'intervention","Bonjour [prénom du client], merci pour votre confiance ! Les travaux de [description des travaux] sont terminés. Si vous êtes satisfait, un petit avis Google nous aiderait beaucoup : [lien d'avis Google]. Excellente journée !"],
+ ["Email : envoi du devis","Objet : Votre devis pour [description des travaux]\n\nBonjour [Madame ou Monsieur + nom],\n\nSuite à notre échange, vous trouverez ci-joint notre devis pour [description des travaux]. Il reste valable 30 jours.\n\nJe reste à disposition pour toute question, par email ou au [téléphone].\n\nMeilleures salutations,\n[votre prénom] – [nom de l'entreprise]"],
+ ["Email : relance devis","Objet : Suite à votre devis\n\nBonjour [Madame ou Monsieur + nom],\n\nJe me permets de revenir vers vous concernant notre devis du [date du devis]. Avez-vous des questions ou souhaitez-vous adapter certains points ?\n\nMeilleures salutations,\n[votre prénom]"],
+ ["Email : report d'intervention","Objet : Changement de date pour votre intervention\n\nBonjour [Madame ou Monsieur + nom],\n\nEn raison de [raison], nous devons malheureusement déplacer votre intervention du [date]. Nous vous proposons [deux nouvelles dates]. Merci de nous indiquer ce qui vous convient, et toutes nos excuses pour ce changement.\n\nMeilleures salutations,\n[votre prénom]"],
+ ["Email : rappel de facture","Objet : Rappel – facture n° [numéro de facture]\n\nBonjour [Madame ou Monsieur + nom],\n\nSauf erreur de notre part, la facture n° [numéro de facture] de [montant], échue le [date d'échéance], reste ouverte. Pourriez-vous procéder au règlement d'ici le [nouvelle date] ? Si le paiement a déjà été fait, merci de ne pas tenir compte de ce message.\n\nMeilleures salutations,\n[votre prénom]"]
+];
+const PROFILE_FIELDS=[
+ ["entreprise","Nom de l'entreprise","Ex. Dupont Services"],
+ ["prenom","Votre prénom","Ex. Marc"],
+ ["metier","Votre métier","Ex. peinture intérieure et façades"],
+ ["region","Ville ou région","Ex. Lausanne et environs"],
+ ["services","Vos services et prix indicatifs","Ex. peinture chambre dès 450 CHF, façade sur devis"],
+ ["telephone","Téléphone","Ex. 079 123 45 67"],
+ ["lienavis","Lien d'avis Google","https://g.page/r/..."]
+];
+const LANGS=["allemand","suisse allemand (dialecte, à relire par un germanophone)","italien","anglais","portugais","espagnol","albanais","serbe / croate / bosnien","turc","arabe","ukrainien","roumain","polonais","néerlandais"];
+const AUTO={"nom de l'entreprise":"entreprise","votre prénom":"prenom","téléphone":"telephone","lien d'avis google":"lienavis","votre métier":"metier"};
+// Lien du bouton « Demander une démonstration » (Calendly, formulaire…). Laissez vide pour masquer la ligne.
+const DEMO_URL="";
+
+const $=s=>document.querySelector(s);
+const store={
+  get(k,d,s=localStorage){try{const v=s.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v,s=localStorage){try{s.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let profile=store.get("aia-profile",{});
+let favs=store.get("aia-favs",[]);
+let recent=store.get("aia-recent",[]);
+// Valeurs déjà saisies (nom du client, adresse…) : réutilisées d'un prompt à l'autre pendant la session.
+let memo=store.get("aia-memo",{},sessionStorage);
+let cat=store.get("aia-cat","rep");
+if((cat==="fav"&&!favs.length)||(cat==="rec"&&!recent.length))cat="rep";
+let values={}, sheetOpen=false, lastFocus=null;
+function saveProfile(){store.set("aia-profile",profile)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const fields=t=>[...new Set([...t.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))];
+const keyOf=(k,i)=>k+i;
+const isFav=(k,i)=>favs.includes(keyOf(k,i));
+
+function context(){
+  const p=profile; if(!p.entreprise&&!p.metier) return "";
+  return `Tu es l'assistant de mon entreprise ${p.entreprise||"[nom]"}, active dans ${p.metier||"[métier]"} à ${p.region||"[région]"}. Nos services : ${p.services||"[services]"}. Nous vouvoyons toujours les clients, avec un ton professionnel et chaleureux. Rédige en français de Suisse romande, de façon courte et claire. Ne promets jamais de prix définitif sans visite ou photos.\n\n`;
+}
+function renderCats(){
+  const list=(favs.length?[{id:"fav",name:"★ Favoris"}]:[]).concat(recent.length?[{id:"rec",name:"Récents"}]:[],CATS);
+  $("#cats").innerHTML=list.map(c=>`<button class="cat" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.name}</button>`).join("");
+}
+function rowP(i){const p=P[i];return {k:"p",i,c:p[0],t:p[1],d:p[2]}}
+function rowM(i){return {k:"m",i,c:"msg",t:M[i][0],d:"Message prêt à envoyer, sans IA"}}
+function renderList(){
+  const raw=$("#search").value.trim(), q=norm(raw);
+  let rows=[];
+  if(q){
+    const words=q.split(/\s+/);
+    const hit=s=>{const n=norm(s);return words.every(w=>n.includes(w))};
+    P.forEach((p,i)=>{if(hit(p[1]+" "+p[2]+" "+p[3]+" "+CATS.find(c=>c.id===p[0]).name))rows.push(rowP(i))});
+    M.forEach((m,i)=>{if(hit(m[0]+" "+m[1]))rows.push(rowM(i))});
+  } else if(cat==="fav"||cat==="rec"){
+    rows=(cat==="fav"?favs:recent).map(f=>{const k=f[0],i=+f.slice(1);return k==="p"&&P[i]?rowP(i):k==="m"&&M[i]?rowM(i):null}).filter(Boolean);
+  } else if(cat==="msg"){
+    rows=M.map((m,i)=>rowM(i));
+  } else {
+    P.forEach((p,i)=>{if(p[0]===cat)rows.push(rowP(i))});
+  }
+  $("#cats").classList.toggle("dim",!!q);
+  $("#list").innerHTML=rows.length?rows.map(r=>`<li class="item" data-cat="${r.c}"><button data-k="${r.k}" data-i="${r.i}"><span class="num">${r.k==="p"?r.i+1:"✉"}</span><span><span class="t">${esc(r.t)}</span>${isFav(r.k,r.i)?`<span class="star" aria-label="favori">★</span>`:""}<span class="d">${esc(r.d)}</span></span></button></li>`).join(""):`<li class="item empty">Aucun résultat pour « ${esc(raw)} ». Essayez « devis », « avis » ou « relance ».</li>`;
+  $("#count").textContent=q?`${rows.length} résultat${rows.length>1?"s":""}`:"";
+  const hasP=!!(profile.entreprise||profile.metier);
+  $("#profileAlert").hidden=hasP;
+  $("#openProfile").classList.toggle("done",hasP);
+}
+
+function openSheet(html,c,hash){
+  const sh=$("#sheet");
+  if(c)sh.dataset.cat=c;else delete sh.dataset.cat;
+  $("#sheetBody").innerHTML=html;
+  sh.scrollTop=0;
+  if(!sheetOpen){
+    lastFocus=document.activeElement;
+    try{history.pushState({aiaSheet:1},"",hash?"#"+hash:location.pathname+location.search)}catch(e){}
+  }
+  sheetOpen=true;
+  sh.inert=false;sh.classList.add("open");$("#bg").classList.add("open");
+  $(".wrap").inert=true;document.documentElement.classList.add("locked");
+  setTimeout(()=>$("#close").focus(),50);
+}
+function closeSheet(fromHistory){
+  if(!sheetOpen)return;
+  sheetOpen=false;
+  const sh=$("#sheet");
+  sh.classList.remove("open");$("#bg").classList.remove("open");sh.inert=true;
+  $(".wrap").inert=false;document.documentElement.classList.remove("locked");
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+  // Le bouton « retour » du téléphone ferme la fiche au lieu de quitter l'app.
+  if(!fromHistory&&history.state&&history.state.aiaSheet){try{history.back()}catch(e){}}
+}
+window.addEventListener("popstate",()=>{if(sheetOpen)closeSheet(true)});
+
+function toggleFav(k,i){
+  const key=keyOf(k,i);
+  favs=favs.includes(key)?favs.filter(f=>f!==key):[...favs,key];
+  store.set("aia-favs",favs);
+  if(!favs.length&&cat==="fav"){cat="rep";store.set("aia-cat",cat)}
+  renderCats();renderList();
+  return favs.includes(key);
+}
+
+function openItem(k,i){
+  const isMsg=k==="m"; const title=isMsg?M[i][0]:P[i][1]; const tpl=isMsg?M[i][1]:P[i][3];
+  const fs=fields(tpl);
+  values={};
+  fs.forEach(f=>{const a=AUTO[f.toLowerCase()]; if(a&&profile[a])values[f]=profile[a]; else if(memo[f])values[f]=memo[f]});
+  if(fs.includes("langue")&&!values.langue)values.langue=LANGS[0];
+  const long=f=>!/lien/.test(f)&&/message|transcription|texte|devis à vérifier|avis|notes|description de la fuite/.test(f);
+  const isWa=isMsg&&/^WhatsApp/.test(title), isMail=isMsg&&/^Email/.test(title);
+  const fav=isFav(k,i);
+  // Récents : les 8 derniers prompts ouverts, le plus récent en premier
+  const hadRecent=recent.length>0;
+  recent=[keyOf(k,i),...recent.filter(x=>x!==keyOf(k,i))].slice(0,8);
+  store.set("aia-recent",recent);
+  if(!hadRecent)renderCats();
+  openSheet(`<div class="sheet-head"><h2 id="sheetTitle">${esc(title)}</h2><button class="fav" id="fav" aria-pressed="${fav}" aria-label="Ajouter aux favoris" title="Favori">${fav?"★":"☆"}</button></div>
+   <p class="sub">${isMsg?"Complétez et copiez : ce message s'envoie tel quel.":"Complétez les champs, puis envoyez le prompt à l'IA."}</p>
+   ${fs.map((f,n)=>`<label for="f${n}">${esc(f.charAt(0).toUpperCase()+f.slice(1))}</label>${f==="langue"?`<input type="text" id="f${n}" data-f="langue" list="langs" value="${esc(values.langue||"")}"><datalist id="langs">${LANGS.map(l=>`<option value="${esc(l)}"></option>`).join("")}</datalist><p class="hint">Choisissez dans la liste ou tapez n'importe quelle langue.</p>`:long(f)?`<textarea id="f${n}" data-f="${esc(f)}">${esc(values[f]||"")}</textarea>`:`<input type="text" id="f${n}" data-f="${esc(f)}" value="${esc(values[f]||"")}" autocomplete="off">`}`).join("")}
+   ${fs.length?`<button type="button" class="btn-text" id="reset">Vider les champs</button>`:""}
+   ${!isMsg?`<label class="toggle"><input type="checkbox" id="ctx" ${context()?"checked":""} ${context()?"":"disabled"}> Inclure le contexte de mon entreprise</label>${context()?"":`<p class="hint">Renseignez <button type="button" class="btn-text inline" id="goProfile">Mon entreprise</button> pour que l'IA connaisse votre activité.</p>`}`:""}
+   <p class="hint" id="left" aria-live="polite"></p>
+   <div class="preview" id="preview"></div>
+   <div class="actions">
+     <button class="btn-main" id="copy">${isMsg?"Copier le message":"Copier le prompt"}</button>
+     ${!isMsg?`<div class="row2"><a class="btn-link" id="gpt" target="_blank" rel="noopener">Ouvrir ChatGPT</a><a class="btn-link" id="cla" target="_blank" rel="noopener">Ouvrir Claude</a></div><p class="hint">Le prompt est copié et ouvert directement dans l'IA de votre choix.</p>`:""}
+     ${isWa?`<a class="btn-link" id="wa" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>`:""}
+     ${isMail?`<a class="btn-link" id="mail">Ouvrir dans ma messagerie</a>`:""}
+     ${isMsg&&navigator.share?`<button class="btn-link" id="share" type="button">Partager…</button>`:""}
+   </div>`,isMsg?"msg":P[i][0],keyOf(k,i));
+  const build=(html)=>{
+    let out=tpl.replace(/\[([^\]]+)\]/g,(m,f)=>{const v=(values[f]||"").trim(); return html?(v?esc(v):`<mark>[${esc(f)}]</mark>`):(v||m)});
+    if(!isMsg&&$("#ctx")&&$("#ctx").checked){const c=context(); out=(html?esc(c):c)+out}
+    return out;
+  };
+  const missing=()=>fs.filter(f=>!(values[f]||"").trim()).length;
+  const upd=()=>{
+    $("#preview").innerHTML=build(true);
+    const n=missing();
+    $("#left").textContent=n?`${n} champ${n>1?"s":""} à compléter (surligné${n>1?"s":""} en jaune).`:"";
+    const t=encodeURIComponent(build(false));
+    if(!isMsg){$("#gpt").href="https://chatgpt.com/?q="+t;$("#cla").href="https://claude.ai/new?q="+t}
+    if(isWa)$("#wa").href="https://wa.me/?text="+t;
+    if(isMail){
+      const txt=build(false), m=txt.match(/^Objet ?: ?(.*)\n+([\s\S]*)$/);
+      $("#mail").href=m?`mailto:?subject=${encodeURIComponent(m[1])}&body=${encodeURIComponent(m[2])}`:`mailto:?body=${t}`;
+    }
+  };
+  const msgDone=base=>{const n=missing();return n?`${base} · ${n} champ${n>1?"s":""} vide${n>1?"s":""}`:base};
+  $("#sheetBody").querySelectorAll("[data-f]").forEach(el=>el.addEventListener("input",()=>{
+    values[el.dataset.f]=el.value;
+    if(!AUTO[el.dataset.f.toLowerCase()]){memo[el.dataset.f]=el.value;store.set("aia-memo",memo,sessionStorage)}
+    upd();
+  }));
+  if($("#ctx"))$("#ctx").addEventListener("change",upd);
+  if($("#goProfile"))$("#goProfile").addEventListener("click",openProfile);
+  if($("#reset"))$("#reset").addEventListener("click",()=>{
+    $("#sheetBody").querySelectorAll("[data-f]").forEach(el=>{el.value="";values[el.dataset.f]="";delete memo[el.dataset.f]});
+    store.set("aia-memo",memo,sessionStorage);upd();
+    const first=$("#sheetBody [data-f]");if(first)first.focus();
+  });
+  $("#fav").addEventListener("click",()=>{const on=toggleFav(k,i);const b=$("#fav");b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);toast(on?"Ajouté aux favoris":"Retiré des favoris")});
+  $("#copy").addEventListener("click",()=>copy(build(false),msgDone(isMsg?"Message copié":"Prompt copié")));
+  if(!isMsg){["#gpt","#cla"].forEach(s=>$(s).addEventListener("click",()=>copy(build(false),null)))}
+  if($("#share"))$("#share").addEventListener("click",()=>{navigator.share({text:build(false)}).catch(()=>{})});
+  upd();
+}
+function openProfile(){
+  openSheet(`<h2 id="sheetTitle">Mon entreprise</h2><p class="sub">Enregistré uniquement sur cet appareil. Ces infos remplissent vos prompts automatiquement.</p>
+   <form id="pform">
+   ${PROFILE_FIELDS.map(([k,l,ph])=>`<label for="p_${k}">${l}</label>${k==="services"?`<textarea id="p_${k}" data-p="${k}" placeholder="${esc(ph)}">${esc(profile[k]||"")}</textarea>`:`<input type="${k==="telephone"?"tel":k==="lienavis"?"url":"text"}" id="p_${k}" data-p="${k}" placeholder="${esc(ph)}" value="${esc(profile[k]||"")}">`}`).join("")}
+   <div class="actions"><button class="btn-main" type="submit">Enregistrer</button>${Object.values(profile).some(Boolean)?`<button type="button" class="btn-text" id="clearP">Effacer mes informations</button>`:""}</div>
+   </form>
+   <div class="transfer">
+     <h3>Changer d'appareil</h3>
+     <p class="hint">Envoyez-vous un lien (par WhatsApp ou email) et ouvrez-le sur l'autre téléphone ou ordinateur : vos informations et vos favoris y sont copiés. Le lien contient les informations de votre entreprise.</p>
+     <button type="button" class="btn-link" id="exportP">${navigator.share?"Envoyer vers un autre appareil":"Copier le lien de transfert"}</button>
+     <label for="importCode">Ou collez ici un lien de transfert reçu</label>
+     <textarea id="importCode" rows="2" placeholder="https://…#import=…"></textarea>
+     <button type="button" class="btn-link" id="importP">Importer</button>
+   </div>`);
+  $("#exportP").addEventListener("click",()=>{
+    const cur={};document.querySelectorAll("[data-p]").forEach(el=>{if(el.value.trim())cur[el.dataset.p]=el.value.trim()});
+    if(!Object.keys(cur).length){toast("Renseignez d'abord votre entreprise");return}
+    const link=transferLink({...profile,...cur});
+    if(navigator.share)navigator.share({title:"Assistant IA Artisan",text:"Mon entreprise pour Assistant IA Artisan : ouvrez ce lien sur l'autre appareil.",url:link}).catch(()=>{});
+    else copy(link,"Lien copié : envoyez-le-vous");
+  });
+  $("#importP").addEventListener("click",()=>{
+    const d=readTransfer($("#importCode").value);
+    if(!d){toast("Lien ou code non reconnu");return}
+    applyTransfer(d);
+  });
+  $("#pform").addEventListener("submit",e=>{
+    e.preventDefault();
+    document.querySelectorAll("[data-p]").forEach(el=>profile[el.dataset.p]=el.value.trim());
+    saveProfile(); closeSheet(); renderList(); toast("Entreprise enregistrée");
+  });
+  if($("#clearP"))$("#clearP").addEventListener("click",()=>{
+    if(!confirm("Effacer les informations de votre entreprise sur cet appareil ?"))return;
+    profile={};saveProfile();closeSheet();renderList();toast("Informations effacées");
+  });
+}
+// Transfert : {v, profile, favs} en JSON, encodé en base64 (URL) après #import=
+function b64e(str){const b=new TextEncoder().encode(str);let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(str){const s=atob(str.replace(/-/g,"+").replace(/_/g,"/"));return new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))}
+function transferLink(p){return location.origin+location.pathname+"#import="+b64e(JSON.stringify({v:1,profile:p,favs}))}
+function readTransfer(text){
+  const m=String(text).trim().match(/(?:#import=)?([A-Za-z0-9_-]{8,})\s*$/);
+  if(!m)return null;
+  try{
+    const d=JSON.parse(b64d(m[1]));
+    if(!d||d.v!==1||typeof d.profile!=="object")return null;
+    const clean={};PROFILE_FIELDS.forEach(([k])=>{if(typeof d.profile[k]==="string")clean[k]=d.profile[k].slice(0,500)});
+    const okFavs=Array.isArray(d.favs)?d.favs.filter(f=>typeof f==="string"&&/^[pm]\d+$/.test(f)&&(f[0]==="p"?P[+f.slice(1)]:M[+f.slice(1)])):[];
+    return {profile:clean,favs:okFavs};
+  }catch(e){return null}
+}
+function applyTransfer(d){
+  const name=d.profile.entreprise||d.profile.prenom||"votre entreprise";
+  if(Object.values(profile).some(Boolean)&&!confirm(`Remplacer les informations de cet appareil par celles de « ${name} » ?`))return;
+  profile=d.profile;saveProfile();
+  favs=[...new Set([...favs,...d.favs])];store.set("aia-favs",favs);
+  closeSheet();renderCats();renderList();toast("Informations importées");
+}
+
+function copy(text,msg){
+  const done=()=>msg&&toast(msg);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}else fallback(text,done);
+}
+function fallback(text,done){const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();ok?done():toast("Copie impossible : sélectionnez l'aperçu pour le copier")}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
+
+$("#cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;store.set("aia-cat",cat);$("#search").value="";renderCats();renderList();b.scrollIntoView({block:"nearest",inline:"nearest"})});
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openItem(b.dataset.k,+b.dataset.i)});
+$("#search").addEventListener("input",renderList);
+$("#openProfile").addEventListener("click",openProfile);
+$("#openProfile2").addEventListener("click",openProfile);
+$("#close").addEventListener("click",()=>closeSheet());
+$("#bg").addEventListener("click",()=>closeSheet());
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&sheetOpen)closeSheet();
+  else if(e.key==="/"&&!sheetOpen&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("#search").focus()}
+});
+if(DEMO_URL){$("#demoLink").href=DEMO_URL;$("#demoLink").target="_blank";$("#demoLink").rel="noopener"}else $("#demo").hidden=true;
+$("#sheet").inert=true;
+renderCats();renderList();
+
+// Thème : auto (selon le téléphone) → clair → sombre
+const THEMES={auto:"Thème : automatique",light:"Thème : clair",dark:"Thème : sombre"};
+let theme=store.get("aia-theme","auto");
+function applyTheme(){
+  if(theme==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;
+  const b=$("#theme");b.textContent=THEMES[theme]+" (changer)";
+  const dark=theme==="dark"||(theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.querySelector('meta[name="theme-color"]').content=dark?"#141B20":"#1D2A33";
+}
+$("#theme").addEventListener("click",()=>{theme=theme==="auto"?"light":theme==="light"?"dark":"auto";store.set("aia-theme",theme);applyTheme();toast(THEMES[theme])});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+applyTheme();
+
+// En-tête : « 50 prompts » du kit + les bonus « Par métier », comptés automatiquement
+{const bonus=P.filter(p=>p[0]==="met").length;$("#nbP").textContent=P.length-bonus;$("#nbBonus").textContent=bonus?`+ ${bonus} prompts bonus par métier`:""}
+
+// Lien de transfert ouvert sur un nouvel appareil : …/#import=…
+(function(){
+  if(!location.hash.startsWith("#import="))return;
+  const d=readTransfer(location.hash);
+  history.replaceState(null,"",location.pathname+location.search);
+  if(d)applyTransfer(d);else toast("Lien de transfert invalide");
+})();
+
+// Lien direct vers un prompt : …/#p12 ou …/#m3
+(function(){
+  const m=location.hash.match(/^#([pm])(\d+)$/);
+  if(!m)return;
+  const k=m[1],i=+m[2];
+  history.replaceState(null,"",location.pathname+location.search);
+  if((k==="p"&&P[i])||(k==="m"&&M[i]))openItem(k,i);
+})();
+
+(function(){
+  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  let dismissed=false;try{dismissed=localStorage.getItem('aia-install-dismissed')==='1'}catch(e){}
+  const box=document.getElementById('installHint'),txt=document.getElementById('installText'),btn=document.getElementById('installBtn');
+  document.getElementById('installClose').addEventListener('click',()=>{box.hidden=true;try{localStorage.setItem('aia-install-dismissed','1')}catch(e){}});
+  if(standalone||dismissed)return;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(ios){txt.textContent="touchez l'icône Partager, puis « Sur l'écran d'accueil ».";box.hidden=false;}
+  let deferred;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;txt.textContent="ajoutez-la à votre écran d'accueil, elle fonctionne aussi hors ligne.";btn.hidden=false;box.hidden=false;});
+  btn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;box.hidden=true;});
+})();
+</script>
+</body>
+</html>
+
