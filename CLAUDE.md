@@ -6,6 +6,8 @@ Application web installable (PWA) qui accompagne le « Kit Assistant IA pour Art
 - 50 prompts en français pour artisans et PME de services, classés par catégorie (Répondre, Devis, Relances, Réseaux sociaux, Avis…).
 - « Mon entreprise » : l'utilisateur renseigne son entreprise une fois et les prompts se remplissent automatiquement.
 - Boutons pour ouvrir le prompt directement dans ChatGPT ou Claude.
+- Favoris (★), recherche sans accents, champs déjà saisis réutilisés pendant la session.
+- Messages prêts : ouverture directe dans WhatsApp, la messagerie ou le partage du téléphone.
 - Fonctionne hors ligne après la première visite (service worker) et s'installe sur l'écran d'accueil.
 
 ## Structure
@@ -13,6 +15,9 @@ Application web installable (PWA) qui accompagne le « Kit Assistant IA pour Art
 - `sw.js` : service worker (cache hors ligne). **Changez `CACHE` (ex. `ia-artisan-v2`) à chaque mise en ligne**, sinon les utilisateurs gardent l'ancienne version.
 - `manifest.webmanifest` + `icon-*.png` : installation sur téléphone.
 - `fonts/` : polices Barlow hébergées localement (pas de Google Fonts, pour le mode hors ligne).
+
+## Réglages
+- `DEMO_URL` (dans `index.html`) : lien du bouton « Demander une démonstration gratuite ». Vide = ligne masquée.
 
 ## Règles
 - Pas de build : HTML/CSS/JS statique, déployé tel quel sur Netlify (assistant-ia-artisan.netlify.app).

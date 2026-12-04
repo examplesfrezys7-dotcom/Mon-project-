@@ -1,10 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assistant IA Artisan</title>
+<meta name="description" content="50 prompts IA en français pour artisans et PME de services : répondre, chiffrer, relancer, gérer les avis Google.">
 <meta name="theme-color" content="#1D2A33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -60,8 +60,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .item .t{font-weight:600}
 .item .d{display:block;color:var(--muted);font-size:.92rem;font-weight:400}
 .sheet-bg{position:fixed;inset:0;background:rgba(10,15,18,.5);display:none;z-index:10}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92%;overflow:auto;background:var(--surface);border-radius:16px 16px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));z-index:11;transform:translateY(105%);transition:transform .25s ease;max-width:720px;margin:0 auto}
-.sheet.open{transform:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92%;overflow:auto;overscroll-behavior:contain;visibility:hidden;background:var(--surface);border-radius:16px 16px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));z-index:11;transform:translateY(105%);transition:transform .25s ease,visibility 0s linear .25s;max-width:720px;margin:0 auto}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s ease}
 .sheet-bg.open{display:block}
 @media (prefers-reduced-motion: reduce){.sheet{transition:none}}
 .sheet h2{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;line-height:1.1;margin:0 0 4px}
@@ -78,7 +78,7 @@ textarea{min-height:90px;resize:vertical}
 .btn-main{border:none;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem;padding:15px;border-radius:10px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn-link{display:block;text-align:center;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);padding:12px;border-radius:10px;font-weight:600}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast{position:fixed;left:50%;width:max-content;max-width:calc(100% - 32px);text-align:center;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 .toast.show{opacity:1}
 .hint{color:var(--muted);font-size:.88rem;margin-top:8px}
 footer{margin-top:40px;color:var(--muted);font-size:.9rem;border-top:1.5px solid var(--line);padding-top:16px}
@@ -86,15 +86,33 @@ footer a{color:var(--ink);font-weight:600}
 
 [data-cat="rep"]{--c:#1F6FB2;--ct:#E3EEF8}
 [data-cat="dev"]{--c:#2E7D4F;--ct:#E2F1E8}
-[data-cat="rel"]{--c:#C8641B;--ct:#FBEBDD}
+[data-cat="rel"]{--c:#A8520F;--ct:#FBEBDD}
 [data-cat="mkt"]{--c:#7A4BB0;--ct:#EFE6F8}
-[data-cat="avis"]{--c:#A87C00;--ct:#FBF1D2}
+[data-cat="avis"]{--c:#8A6500;--ct:#FBF1D2}
 [data-cat="msg"]{--c:#127A7A;--ct:#DDF1F1}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) [data-cat]{--ct:color-mix(in srgb,var(--c) 22%,#1D262D)}
 :root:not([data-theme="light"]) [data-cat="rep"]{--c:#6AAEE8}:root:not([data-theme="light"]) [data-cat="dev"]{--c:#6CC794}:root:not([data-theme="light"]) [data-cat="rel"]{--c:#F0995A}:root:not([data-theme="light"]) [data-cat="mkt"]{--c:#B793E6}:root:not([data-theme="light"]) [data-cat="avis"]{--c:#E8C04A}:root:not([data-theme="light"]) [data-cat="msg"]{--c:#5CC7C7}}
 :root[data-theme="dark"] [data-cat]{--ct:color-mix(in srgb,var(--c) 22%,#1D262D)}
 .cat[data-cat]{background:var(--ct);color:var(--c)}
 .cat[data-cat][aria-pressed="true"]{background:var(--c);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cat[data-cat][aria-pressed="true"]{color:#141B20}}
+:root[data-theme="dark"] .cat[data-cat][aria-pressed="true"]{color:#141B20}
+[data-cat="fav"]{--c:var(--ink);--ct:var(--chip)}
+.cat[data-cat="fav"][aria-pressed="true"]{color:var(--bg)}
+.cats.dim .cat[aria-pressed="true"]{opacity:.55}
+html.locked{overflow:hidden}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;padding-right:48px}
+.sheet-head h2{flex:1}
+.fav{flex:none;border:none;background:none;font-size:1.6rem;line-height:1;padding:4px 6px;color:var(--muted);border-radius:8px}
+.fav[aria-pressed="true"]{color:#C99A00}
+.star{color:#C99A00;margin-left:6px;font-size:.9rem}
+.btn-text{background:none;border:none;color:var(--muted);text-decoration:underline;padding:8px 0 0;font-size:.9rem;font-weight:500}
+.btn-text.inline{padding:0;font-size:inherit;color:var(--ink);font-weight:600}
+.item.empty{padding:16px 2px;color:var(--muted)}
+.count{color:var(--muted);font-size:.88rem;margin:-8px 0 8px;min-height:0}
+.count:empty{display:none}
+button.btn-link{width:100%;background:none;font:inherit;font-weight:600}
+.item button{min-height:48px}
 .item[data-cat]{border-left:5px solid var(--c);padding-left:12px}
 .item[data-cat] .num{color:var(--c)}
 .sheet[data-cat]{border-top:8px solid var(--c)}
@@ -118,12 +136,12 @@ footer a{color:var(--ink);font-weight:600}
 <button id="installBtn" class="btn-main" hidden style="display:block;width:100%;margin-top:10px;padding:11px">Installer sur cet appareil</button>
 <button id="installClose" style="background:none;border:none;color:var(--muted);text-decoration:underline;padding:6px 0 0;font-size:.88rem">Plus tard</button></div>
   <nav class="cats" id="cats" aria-label="Catégories"></nav>
-  <input class="search" id="search" type="search" placeholder="Chercher : devis, avis, relance…" aria-label="Chercher un prompt">
+  <input class="search" id="search" type="search" placeholder="Chercher : devis, avis, relance…" autocomplete="off" aria-label="Chercher un prompt">
+  <p class="count" id="count" aria-live="polite"></p>
   <ul class="list" id="list"></ul>
 
   <footer>
-    L'IA vous fait gagner du temps, elle ne remplace pas votre relecture : vérifiez toujours prix et dates avant d'envoyer.<br><br>
-    Vous voulez que l'IA réponde à vos clients automatiquement ? <a href="#" id="demoLink">Demander une démonstration gratuite</a>
+    L'IA vous fait gagner du temps, elle ne remplace pas votre relecture : vérifiez toujours prix et dates avant d'envoyer.    <span id="demo"><br><br>Vous voulez que l'IA réponde à vos clients automatiquement ? <a href="#" id="demoLink">Demander une démonstration gratuite</a></span>
   </footer>
 </div>
 
@@ -211,95 +229,191 @@ const PROFILE_FIELDS=[
  ["lienavis","Lien d'avis Google","https://g.page/r/..."]
 ];
 const LANGS=["allemand","suisse allemand (dialecte, à relire par un germanophone)","italien","anglais","portugais","espagnol","albanais","serbe / croate / bosnien","turc","arabe","ukrainien","roumain","polonais","néerlandais"];
-const AUTO={"nom de l'entreprise":"entreprise","votre prénom":"prenom","téléphone":"telephone","lien d'avis google":"lienavis"};
+const AUTO={"nom de l'entreprise":"entreprise","votre prénom":"prenom","téléphone":"telephone","lien d'avis google":"lienavis","votre métier":"metier"};
+// Lien du bouton « Demander une démonstration » (Calendly, formulaire…). Laissez vide pour masquer la ligne.
+const DEMO_URL="";
 
 const $=s=>document.querySelector(s);
-let cat="rep", profile={}, values={};
-try{profile=JSON.parse(localStorage.getItem("aia-profile")||"{}")}catch(e){profile={}}
-function saveProfile(){try{localStorage.setItem("aia-profile",JSON.stringify(profile))}catch(e){}}
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={
+  get(k,d,s=localStorage){try{const v=s.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v,s=localStorage){try{s.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let profile=store.get("aia-profile",{});
+let favs=store.get("aia-favs",[]);
+// Valeurs déjà saisies (nom du client, adresse…) : réutilisées d'un prompt à l'autre pendant la session.
+let memo=store.get("aia-memo",{},sessionStorage);
+let cat=store.get("aia-cat","rep");
+if(cat==="fav"&&!favs.length)cat="rep";
+let values={}, sheetOpen=false, lastFocus=null;
+function saveProfile(){store.set("aia-profile",profile)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const fields=t=>[...new Set([...t.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))];
+const keyOf=(k,i)=>k+i;
+const isFav=(k,i)=>favs.includes(keyOf(k,i));
 
 function context(){
   const p=profile; if(!p.entreprise&&!p.metier) return "";
   return `Tu es l'assistant de mon entreprise ${p.entreprise||"[nom]"}, active dans ${p.metier||"[métier]"} à ${p.region||"[région]"}. Nos services : ${p.services||"[services]"}. Nous vouvoyons toujours les clients, avec un ton professionnel et chaleureux. Rédige en français de Suisse romande, de façon courte et claire. Ne promets jamais de prix définitif sans visite ou photos.\n\n`;
 }
 function renderCats(){
-  $("#cats").innerHTML=CATS.map(c=>`<button class="cat" data-cat="${c.id}" aria-pressed="${c.id===cat}" data-c="${c.id}">${c.name}</button>`).join("");
+  const list=(favs.length?[{id:"fav",name:"★ Favoris"}]:[]).concat(CATS);
+  $("#cats").innerHTML=list.map(c=>`<button class="cat" data-cat="${c.id}" aria-pressed="${c.id===cat}">${c.name}</button>`).join("");
 }
+function rowP(i){const p=P[i];return {k:"p",i,c:p[0],t:p[1],d:p[2]}}
+function rowM(i){return {k:"m",i,c:"msg",t:M[i][0],d:"Message prêt à envoyer, sans IA"}}
 function renderList(){
-  const q=$("#search").value.trim().toLowerCase();
+  const raw=$("#search").value.trim(), q=norm(raw);
   let rows=[];
   if(q){
-    P.forEach((p,i)=>{if((p[1]+p[2]+p[3]).toLowerCase().includes(q))rows.push({k:"p",i,c:p[0],t:p[1],d:p[2]})});
-    M.forEach((m,i)=>{if((m[0]+m[1]).toLowerCase().includes(q))rows.push({k:"m",i,c:"msg",t:m[0],d:"Message prêt à envoyer"})});
+    const words=q.split(/\s+/);
+    const hit=s=>{const n=norm(s);return words.every(w=>n.includes(w))};
+    P.forEach((p,i)=>{if(hit(p[1]+" "+p[2]+" "+p[3]+" "+CATS.find(c=>c.id===p[0]).name))rows.push(rowP(i))});
+    M.forEach((m,i)=>{if(hit(m[0]+" "+m[1]))rows.push(rowM(i))});
+  } else if(cat==="fav"){
+    rows=favs.map(f=>{const k=f[0],i=+f.slice(1);return k==="p"&&P[i]?rowP(i):k==="m"&&M[i]?rowM(i):null}).filter(Boolean);
   } else if(cat==="msg"){
-    rows=M.map((m,i)=>({k:"m",i,c:"msg",t:m[0],d:"Message prêt à envoyer, sans IA"}));
+    rows=M.map((m,i)=>rowM(i));
   } else {
-    P.forEach((p,i)=>{if(p[0]===cat)rows.push({k:"p",i,c:p[0],t:p[1],d:p[2]})});
+    P.forEach((p,i)=>{if(p[0]===cat)rows.push(rowP(i))});
   }
-  $("#list").innerHTML=rows.length?rows.map(r=>`<li class="item" data-cat="${r.c}"><button data-k="${r.k}" data-i="${r.i}"><span class="num">${r.k==="p"?r.i+1:"✉"}</span><span><span class="t">${esc(r.t)}</span><span class="d">${esc(r.d)}</span></span></button></li>`).join(""):`<li class="item" style="padding:16px 2px;color:var(--muted)">Aucun résultat. Essayez « devis » ou « avis ».</li>`;
+  $("#cats").classList.toggle("dim",!!q);
+  $("#list").innerHTML=rows.length?rows.map(r=>`<li class="item" data-cat="${r.c}"><button data-k="${r.k}" data-i="${r.i}"><span class="num">${r.k==="p"?r.i+1:"✉"}</span><span><span class="t">${esc(r.t)}</span>${isFav(r.k,r.i)?`<span class="star" aria-label="favori">★</span>`:""}<span class="d">${esc(r.d)}</span></span></button></li>`).join(""):`<li class="item empty">Aucun résultat pour « ${esc(raw)} ». Essayez « devis », « avis » ou « relance ».</li>`;
+  $("#count").textContent=q?`${rows.length} résultat${rows.length>1?"s":""}`:"";
   $("#profileAlert").hidden=!!(profile.entreprise||profile.metier);
 }
-function openSheet(html,c){if(c)$("#sheet").dataset.cat=c;else delete $("#sheet").dataset.cat;$("#sheetBody").innerHTML=html;$("#sheet").classList.add("open");$("#bg").classList.add("open");setTimeout(()=>$("#close").focus(),50)}
-function closeSheet(){$("#sheet").classList.remove("open");$("#bg").classList.remove("open")}
+
+function openSheet(html,c){
+  const sh=$("#sheet");
+  if(c)sh.dataset.cat=c;else delete sh.dataset.cat;
+  $("#sheetBody").innerHTML=html;
+  sh.scrollTop=0;
+  if(!sheetOpen){
+    lastFocus=document.activeElement;
+    try{history.pushState({aiaSheet:1},"")}catch(e){}
+  }
+  sheetOpen=true;
+  sh.inert=false;sh.classList.add("open");$("#bg").classList.add("open");
+  $(".wrap").inert=true;document.documentElement.classList.add("locked");
+  setTimeout(()=>$("#close").focus(),50);
+}
+function closeSheet(fromHistory){
+  if(!sheetOpen)return;
+  sheetOpen=false;
+  const sh=$("#sheet");
+  sh.classList.remove("open");$("#bg").classList.remove("open");sh.inert=true;
+  $(".wrap").inert=false;document.documentElement.classList.remove("locked");
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus();
+  // Le bouton « retour » du téléphone ferme la fiche au lieu de quitter l'app.
+  if(!fromHistory&&history.state&&history.state.aiaSheet){try{history.back()}catch(e){}}
+}
+window.addEventListener("popstate",()=>{if(sheetOpen)closeSheet(true)});
+
+function toggleFav(k,i){
+  const key=keyOf(k,i);
+  favs=favs.includes(key)?favs.filter(f=>f!==key):[...favs,key];
+  store.set("aia-favs",favs);
+  if(!favs.length&&cat==="fav"){cat="rep";store.set("aia-cat",cat)}
+  renderCats();renderList();
+  return favs.includes(key);
+}
 
 function openItem(k,i){
   const isMsg=k==="m"; const title=isMsg?M[i][0]:P[i][1]; const tpl=isMsg?M[i][1]:P[i][3];
-  values={};
   const fs=fields(tpl);
-  if(fs.includes("langue"))values.langue=LANGS[0];
-  fs.forEach(f=>{const a=AUTO[f.toLowerCase()]; if(a&&profile[a])values[f]=profile[a]});
-  const long=f=>/message|transcription|texte|devis à vérifier|avis/.test(f);
-  openSheet(`<h2 id="sheetTitle">${esc(title)}</h2>
+  values={};
+  fs.forEach(f=>{const a=AUTO[f.toLowerCase()]; if(a&&profile[a])values[f]=profile[a]; else if(memo[f])values[f]=memo[f]});
+  if(fs.includes("langue")&&!values.langue)values.langue=LANGS[0];
+  const long=f=>!/lien/.test(f)&&/message|transcription|texte|devis à vérifier|avis/.test(f);
+  const isWa=isMsg&&/^WhatsApp/.test(title), isMail=isMsg&&/^Email/.test(title);
+  const fav=isFav(k,i);
+  openSheet(`<div class="sheet-head"><h2 id="sheetTitle">${esc(title)}</h2><button class="fav" id="fav" aria-pressed="${fav}" aria-label="Ajouter aux favoris" title="Favori">${fav?"★":"☆"}</button></div>
    <p class="sub">${isMsg?"Complétez et copiez : ce message s'envoie tel quel.":"Complétez les champs, puis envoyez le prompt à l'IA."}</p>
-   ${fs.map((f,n)=>`<label for="f${n}">${esc(f.charAt(0).toUpperCase()+f.slice(1))}</label>${f==="langue"?`<input type="text" id="f${n}" data-f="langue" list="langs" value="${esc(values.langue||"")}"><datalist id="langs">${LANGS.map(l=>`<option value="${esc(l)}"></option>`).join("")}</datalist><p class="hint">Choisissez dans la liste ou tapez n'importe quelle langue.</p>`:long(f)?`<textarea id="f${n}" data-f="${esc(f)}">${esc(values[f]||"")}</textarea>`:`<input type="text" id="f${n}" data-f="${esc(f)}" value="${esc(values[f]||"")}">`}`).join("")}
-   ${!isMsg?`<label class="toggle"><input type="checkbox" id="ctx" ${context()?"checked":""} ${context()?"":"disabled"}> Inclure le contexte de mon entreprise</label>${context()?"":`<p class="hint">Renseignez « Mon entreprise » pour que l'IA connaisse votre activité.</p>`}`:""}
+   ${fs.map((f,n)=>`<label for="f${n}">${esc(f.charAt(0).toUpperCase()+f.slice(1))}</label>${f==="langue"?`<input type="text" id="f${n}" data-f="langue" list="langs" value="${esc(values.langue||"")}"><datalist id="langs">${LANGS.map(l=>`<option value="${esc(l)}"></option>`).join("")}</datalist><p class="hint">Choisissez dans la liste ou tapez n'importe quelle langue.</p>`:long(f)?`<textarea id="f${n}" data-f="${esc(f)}">${esc(values[f]||"")}</textarea>`:`<input type="text" id="f${n}" data-f="${esc(f)}" value="${esc(values[f]||"")}" autocomplete="off">`}`).join("")}
+   ${fs.length?`<button type="button" class="btn-text" id="reset">Vider les champs</button>`:""}
+   ${!isMsg?`<label class="toggle"><input type="checkbox" id="ctx" ${context()?"checked":""} ${context()?"":"disabled"}> Inclure le contexte de mon entreprise</label>${context()?"":`<p class="hint">Renseignez <button type="button" class="btn-text inline" id="goProfile">Mon entreprise</button> pour que l'IA connaisse votre activité.</p>`}`:""}
+   <p class="hint" id="left" aria-live="polite"></p>
    <div class="preview" id="preview"></div>
    <div class="actions">
      <button class="btn-main" id="copy">${isMsg?"Copier le message":"Copier le prompt"}</button>
      ${!isMsg?`<div class="row2"><a class="btn-link" id="gpt" target="_blank" rel="noopener">Ouvrir ChatGPT</a><a class="btn-link" id="cla" target="_blank" rel="noopener">Ouvrir Claude</a></div><p class="hint">Le prompt est copié et ouvert directement dans l'IA de votre choix.</p>`:""}
+     ${isWa?`<a class="btn-link" id="wa" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a>`:""}
+     ${isMail?`<a class="btn-link" id="mail">Ouvrir dans ma messagerie</a>`:""}
+     ${isMsg&&navigator.share?`<button class="btn-link" id="share" type="button">Partager…</button>`:""}
    </div>`,isMsg?"msg":P[i][0]);
   const build=(html)=>{
     let out=tpl.replace(/\[([^\]]+)\]/g,(m,f)=>{const v=(values[f]||"").trim(); return html?(v?esc(v):`<mark>[${esc(f)}]</mark>`):(v||m)});
     if(!isMsg&&$("#ctx")&&$("#ctx").checked){const c=context(); out=(html?esc(c):c)+out}
     return out;
   };
+  const missing=()=>fs.filter(f=>!(values[f]||"").trim()).length;
   const upd=()=>{
     $("#preview").innerHTML=build(true);
-    if(!isMsg){const t=encodeURIComponent(build(false));$("#gpt").href="https://chatgpt.com/?q="+t;$("#cla").href="https://claude.ai/new?q="+t}
+    const n=missing();
+    $("#left").textContent=n?`${n} champ${n>1?"s":""} à compléter (surligné${n>1?"s":""} en jaune).`:"";
+    const t=encodeURIComponent(build(false));
+    if(!isMsg){$("#gpt").href="https://chatgpt.com/?q="+t;$("#cla").href="https://claude.ai/new?q="+t}
+    if(isWa)$("#wa").href="https://wa.me/?text="+t;
+    if(isMail){
+      const txt=build(false), m=txt.match(/^Objet ?: ?(.*)\n+([\s\S]*)$/);
+      $("#mail").href=m?`mailto:?subject=${encodeURIComponent(m[1])}&body=${encodeURIComponent(m[2])}`:`mailto:?body=${t}`;
+    }
   };
-  $("#sheetBody").querySelectorAll("[data-f]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{values[el.dataset.f]=el.value;upd()}));
+  const msgDone=base=>{const n=missing();return n?`${base} · ${n} champ${n>1?"s":""} vide${n>1?"s":""}`:base};
+  $("#sheetBody").querySelectorAll("[data-f]").forEach(el=>el.addEventListener("input",()=>{
+    values[el.dataset.f]=el.value;
+    if(!AUTO[el.dataset.f.toLowerCase()]){memo[el.dataset.f]=el.value;store.set("aia-memo",memo,sessionStorage)}
+    upd();
+  }));
   if($("#ctx"))$("#ctx").addEventListener("change",upd);
-  $("#copy").addEventListener("click",()=>copy(build(false),isMsg?"Message copié":"Prompt copié"));
+  if($("#goProfile"))$("#goProfile").addEventListener("click",openProfile);
+  if($("#reset"))$("#reset").addEventListener("click",()=>{
+    $("#sheetBody").querySelectorAll("[data-f]").forEach(el=>{el.value="";values[el.dataset.f]="";delete memo[el.dataset.f]});
+    store.set("aia-memo",memo,sessionStorage);upd();
+    const first=$("#sheetBody [data-f]");if(first)first.focus();
+  });
+  $("#fav").addEventListener("click",()=>{const on=toggleFav(k,i);const b=$("#fav");b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);toast(on?"Ajouté aux favoris":"Retiré des favoris")});
+  $("#copy").addEventListener("click",()=>copy(build(false),msgDone(isMsg?"Message copié":"Prompt copié")));
   if(!isMsg){["#gpt","#cla"].forEach(s=>$(s).addEventListener("click",()=>copy(build(false),null)))}
+  if($("#share"))$("#share").addEventListener("click",()=>{navigator.share({text:build(false)}).catch(()=>{})});
   upd();
 }
 function openProfile(){
   openSheet(`<h2 id="sheetTitle">Mon entreprise</h2><p class="sub">Enregistré uniquement sur cet appareil. Ces infos remplissent vos prompts automatiquement.</p>
-   ${PROFILE_FIELDS.map(([k,l,ph])=>`<label for="p_${k}">${l}</label><input type="text" id="p_${k}" data-p="${k}" placeholder="${esc(ph)}" value="${esc(profile[k]||"")}">`).join("")}
-   <div class="actions"><button class="btn-main" id="saveP">Enregistrer</button></div>`);
-  $("#saveP").addEventListener("click",()=>{
+   <form id="pform">
+   ${PROFILE_FIELDS.map(([k,l,ph])=>`<label for="p_${k}">${l}</label>${k==="services"?`<textarea id="p_${k}" data-p="${k}" placeholder="${esc(ph)}">${esc(profile[k]||"")}</textarea>`:`<input type="${k==="telephone"?"tel":k==="lienavis"?"url":"text"}" id="p_${k}" data-p="${k}" placeholder="${esc(ph)}" value="${esc(profile[k]||"")}">`}`).join("")}
+   <div class="actions"><button class="btn-main" type="submit">Enregistrer</button>${Object.values(profile).some(Boolean)?`<button type="button" class="btn-text" id="clearP">Effacer mes informations</button>`:""}</div>
+   </form>`);
+  $("#pform").addEventListener("submit",e=>{
+    e.preventDefault();
     document.querySelectorAll("[data-p]").forEach(el=>profile[el.dataset.p]=el.value.trim());
     saveProfile(); closeSheet(); renderList(); toast("Entreprise enregistrée");
+  });
+  if($("#clearP"))$("#clearP").addEventListener("click",()=>{
+    if(!confirm("Effacer les informations de votre entreprise sur cet appareil ?"))return;
+    profile={};saveProfile();closeSheet();renderList();toast("Informations effacées");
   });
 }
 function copy(text,msg){
   const done=()=>msg&&toast(msg);
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}else fallback(text,done);
 }
-function fallback(text,done){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Sélectionnez le texte pour le copier")}ta.remove()}
-let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),1800)}
+function fallback(text,done){const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();ok?done():toast("Copie impossible : sélectionnez l'aperçu pour le copier")}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
 
-$("#cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;$("#search").value="";renderCats();renderList()});
+$("#cats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;store.set("aia-cat",cat);$("#search").value="";renderCats();renderList();b.scrollIntoView({block:"nearest",inline:"nearest"})});
 $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)openItem(b.dataset.k,+b.dataset.i)});
 $("#search").addEventListener("input",renderList);
 $("#openProfile").addEventListener("click",openProfile);
 $("#openProfile2").addEventListener("click",openProfile);
-$("#close").addEventListener("click",closeSheet);
-$("#bg").addEventListener("click",closeSheet);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
-$("#demoLink").addEventListener("click",e=>{e.preventDefault();toast("Lien de réservation à ajouter")});
+$("#close").addEventListener("click",()=>closeSheet());
+$("#bg").addEventListener("click",()=>closeSheet());
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&sheetOpen)closeSheet();
+  else if(e.key==="/"&&!sheetOpen&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("#search").focus()}
+});
+if(DEMO_URL){$("#demoLink").href=DEMO_URL;$("#demoLink").target="_blank";$("#demoLink").rel="noopener"}else $("#demo").hidden=true;
+$("#sheet").inert=true;
 renderCats();renderList();
 
 (function(){
@@ -319,4 +433,3 @@ renderCats();renderList();
 </body>
 </html>
 
-</body></html>
